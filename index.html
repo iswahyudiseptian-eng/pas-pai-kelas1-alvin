@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PAS Semester 1 • PAI &amp; BP Kelas 1 SD</title>
+  <title>PAS Semester 1 • PAI &amp; Bahasa Indonesia Kelas 1 SD</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -13,14 +13,14 @@
   <header class="app-header">
     <div class="header-inner">
       <div class="brand-wrap">
-        <div class="brand-icon" style="background: linear-gradient(135deg, #0ea5e9, #10b981);" aria-hidden="true">📝</div>
+        <div class="brand-icon" style="background: linear-gradient(135deg, #0ea5e9, #10b981);" aria-hidden="true">📚</div>
         <div>
           <div class="brand-title-row">
-            <h1>PAS Semester 1 • PAI &amp; BP Kelas 1 SD</h1>
-            <span class="badge-yellow">20 SOAL • TANPA AUDIO</span>
+            <h1>PAS Semester 1 • PAI &amp; Bahasa Indonesia</h1>
+            <span class="badge-yellow">40 SOAL • TANPA AUDIO</span>
             <span id="header-active-pkg" class="badge-active-pkg" style="display:none"></span>
           </div>
-          <p class="brand-subtitle">Soal Penilaian Akhir Semester 1 • QR Code &amp; Pantau Real-Time HP Orang Tua</p>
+          <p class="brand-subtitle">20 Soal PAI &amp; BP + 20 Soal Bahasa Indonesia Kelas 1 SD • QR Code &amp; Pantau HP Orang Tua</p>
         </div>
       </div>
     </div>
@@ -45,8 +45,8 @@
         </div>
 
         <div>
-          <strong class="font-kids" style="font-size: 1.1rem;">📚 Pilih Paket Soal PAS Semester 1:</strong>
-          <div id="pkg-grid" class="pkg-grid"></div>
+          <strong class="font-kids" style="font-size: 1.1rem;">📚 Pilih Mata Pelajaran:</strong>
+          <div id="pkg-grid" class="pkg-grid" style="grid-template-columns: repeat(2, 1fr);"></div>
         </div>
       </div>
 
@@ -82,7 +82,7 @@
         <div class="mode-entry-grid">
           <button id="btn-enter-child" type="button" class="btn-3d btn-sky mode-btn-large">
             <span class="mode-btn-title">✏️ Mulai sebagai Anak</span>
-            <span class="mode-btn-desc">20 soal PAS Semester 1 (membaca mandiri tanpa audio), ada penjelasan langsung.</span>
+            <span class="mode-btn-desc">Soal PAI &amp; Bahasa Indonesia (membaca mandiri tanpa audio), ada penjelasan langsung.</span>
           </button>
           <button id="btn-enter-parent" type="button" class="btn-3d btn-emerald mode-btn-large">
             <span class="mode-btn-title">👨‍👩‍👧 Masuk sebagai Orang Tua</span>
@@ -187,7 +187,7 @@
             <button id="btn-parent-reset" type="button" class="btn-3d btn-soft-amber">🔄 Reset Jawaban</button>
           </div>
           <div style="display:flex; gap:8px; align-items:center;">
-            <label for="select-parent-pkg" style="font-weight:800; font-size:0.86rem;">Paket:</label>
+            <label for="select-parent-pkg" style="font-weight:800; font-size:0.86rem;">Mapel:</label>
             <select id="select-parent-pkg" class="voice-select"></select>
           </div>
         </div>
