@@ -76,8 +76,14 @@
   }
 
   function getQuestionsForPackage(pkgId) {
-    if (!pkgId || pkgId === 'pas_all') {
+    if (!pkgId || pkgId === 'gabungan_all') {
       return DATA.QUESTIONS.slice();
+    }
+    if (pkgId === 'pas_all') {
+      return DATA.QUESTIONS.filter(function (q) { return q.subject !== 'bi'; });
+    }
+    if (pkgId === 'bi_all') {
+      return DATA.QUESTIONS.filter(function (q) { return q.subject === 'bi'; });
     }
     var list = DATA.QUESTIONS.filter(function (q) { return q.topic === pkgId; });
     return list.length ? list : DATA.QUESTIONS.slice();

@@ -4,40 +4,31 @@
   var PACKAGES = [
     {
       id: 'pas_all',
-      title: 'PAS Semester 1 Lengkap',
-      subtitle: 'Soal Pilihan Ganda, Isian & Uraian',
-      icon: '📝',
+      title: 'Pendidikan Agama Islam (PAI)',
+      subtitle: 'Pilihan Ganda, Isian & Uraian (PAS 1)',
+      icon: '🕌',
       countLabel: '20 Soal',
-      accent: '#0284c7',
-      bg: '#e0f2fe',
-      isAll: true
-    },
-    {
-      id: 'bagian_1',
-      title: 'Bagian I • Pilihan Ganda',
-      subtitle: 'Soal Nomor 1 – 10',
-      icon: '✏️',
-      countLabel: '10 Soal',
       accent: '#059669',
       bg: '#d1fae5'
     },
     {
-      id: 'bagian_2',
-      title: 'Bagian II • Isian',
-      subtitle: 'Soal Nomor 11 – 15',
-      icon: '📖',
-      countLabel: '5 Soal',
-      accent: '#d97706',
-      bg: '#fef3c7'
+      id: 'bi_all',
+      title: 'Bahasa Indonesia',
+      subtitle: 'Huruf, Suku Kata, Kalimat & Bacaan',
+      icon: '📕',
+      countLabel: '20 Soal',
+      accent: '#dc2626',
+      bg: '#fee2e2'
     },
     {
-      id: 'bagian_3',
-      title: 'Bagian III • Uraian',
-      subtitle: 'Soal Nomor 16 – 20',
-      icon: '🌟',
-      countLabel: '5 Soal',
-      accent: '#7c3aed',
-      bg: '#f3e8ff'
+      id: 'gabungan_all',
+      title: 'Gabungan (PAI + Bahasa Indonesia)',
+      subtitle: 'Semua Soal PAS Semester 1 Sekaligus',
+      icon: '📚',
+      countLabel: '40 Soal',
+      accent: '#0284c7',
+      bg: '#e0f2fe',
+      isAll: true
     }
   ];
 
@@ -332,6 +323,305 @@
       ],
       answerIndex: 1,
       explanation: 'Nabi menerima wahyu untuk dirinya sendiri (tidak wajib disampaikan kepada umat), sedangkan rasul menerima wahyu dan wajib menyampaikannya kepada umat.'
+    },
+
+    // ==================== BAHASA INDONESIA: HURUF, SUKU KATA & KATA (21 - 30) ====================
+    {
+      id: 21,
+      subject: 'bi',
+      topic: 'bi_huruf_kata',
+      topicBadge: '🔤 B. Indonesia • Huruf Vokal',
+      questionText: 'Huruf vokal (huruf hidup) terdiri dari lima huruf, yaitu...',
+      options: [
+        { letter: 'A', text: 'a, i, u, e, o' },
+        { letter: 'B', text: 'b, c, d, f, g' },
+        { letter: 'C', text: 'k, l, m, n, p' }
+      ],
+      answerIndex: 0,
+      explanation: 'Lima huruf vokal adalah a, i, u, e, dan o.'
+    },
+    {
+      id: 22,
+      subject: 'bi',
+      topic: 'bi_huruf_kata',
+      topicBadge: '🔤 B. Indonesia • Huruf Awal',
+      questionText: 'Kata "bola" diawali dengan huruf...',
+      options: [
+        { letter: 'A', text: 'd' },
+        { letter: 'B', text: 'b' },
+        { letter: 'C', text: 'p' }
+      ],
+      answerIndex: 1,
+      explanation: 'Kata "bola" dimulai dengan huruf b.'
+    },
+    {
+      id: 23,
+      subject: 'bi',
+      topic: 'bi_huruf_kata',
+      topicBadge: '🔤 B. Indonesia • Suku Kata',
+      questionText: 'Pemenggalan suku kata yang tepat untuk kata "buku" adalah...',
+      options: [
+        { letter: 'A', text: 'buk - u' },
+        { letter: 'B', text: 'b - uku' },
+        { letter: 'C', text: 'bu - ku' }
+      ],
+      answerIndex: 2,
+      explanation: 'Kata "buku" terdiri dari dua suku kata, yaitu bu - ku.'
+    },
+    {
+      id: 24,
+      subject: 'bi',
+      topic: 'bi_huruf_kata',
+      topicBadge: '🔤 B. Indonesia • Suku Kata',
+      questionText: 'Suku kata awal pada kata "kucing" adalah...',
+      options: [
+        { letter: 'A', text: 'ku' },
+        { letter: 'B', text: 'cing' },
+        { letter: 'C', text: 'ka' }
+      ],
+      answerIndex: 0,
+      explanation: 'Kata "ku-cing" diawali oleh suku kata "ku".'
+    },
+    {
+      id: 25,
+      subject: 'bi',
+      topic: 'bi_huruf_kata',
+      topicBadge: '🔤 B. Indonesia • Menyusun Huruf',
+      questionText: 'Huruf acak "p - e - n - a" jika disusun menjadi kata yang benar adalah...',
+      options: [
+        { letter: 'A', text: 'pane' },
+        { letter: 'B', text: 'pena' },
+        { letter: 'C', text: 'nepa' }
+      ],
+      answerIndex: 1,
+      explanation: 'Huruf p, e, n, a tersusun menjadi kata "pena" (alat tulis).'
+    },
+    {
+      id: 26,
+      subject: 'bi',
+      topic: 'bi_huruf_kata',
+      topicBadge: '🔤 B. Indonesia • Kosakata Benda',
+      visualHtml:
+        '<div class="q-visual-card">' +
+          '<div class="q-visual-emoji" aria-hidden="true">✏️📏🎒</div>' +
+          '<div class="q-visual-caption">Alat-alat yang dibawa anak ke sekolah</div>' +
+        '</div>',
+      questionText: 'Benda yang digunakan untuk menghapus tulisan pensil yang salah adalah...',
+      options: [
+        { letter: 'A', text: 'penggaris' },
+        { letter: 'B', text: 'rautan' },
+        { letter: 'C', text: 'penghapus' }
+      ],
+      answerIndex: 2,
+      explanation: 'Penghapus digunakan untuk membersihkan atau menghapus tulisan pensil.'
+    },
+    {
+      id: 27,
+      subject: 'bi',
+      topic: 'bi_huruf_kata',
+      topicBadge: '🔤 B. Indonesia • Jumlah Suku Kata',
+      questionText: 'Kata "se - ko - lah" memiliki jumlah suku kata sebanyak...',
+      options: [
+        { letter: 'A', text: '3 suku kata' },
+        { letter: 'B', text: '2 suku kata' },
+        { letter: 'C', text: '4 suku kata' }
+      ],
+      answerIndex: 0,
+      explanation: 'Kata "se-ko-lah" terdiri dari 3 suku kata.'
+    },
+    {
+      id: 28,
+      subject: 'bi',
+      topic: 'bi_huruf_kata',
+      topicBadge: '🔤 B. Indonesia • Huruf Kapital',
+      questionText: 'Penulisan nama orang yang benar menggunakan huruf kapital di awal adalah...',
+      options: [
+        { letter: 'A', text: 'alvin' },
+        { letter: 'B', text: 'Alvin' },
+        { letter: 'C', text: 'aLvin' }
+      ],
+      answerIndex: 1,
+      explanation: 'Nama orang selalu diawali huruf kapital (huruf besar), yaitu "Alvin".'
+    },
+    {
+      id: 29,
+      subject: 'bi',
+      topic: 'bi_huruf_kata',
+      topicBadge: '🔤 B. Indonesia • Lawan Kata',
+      questionText: 'Lawan kata dari "bersih" adalah...',
+      options: [
+        { letter: 'A', text: 'rapi' },
+        { letter: 'B', text: 'wangi' },
+        { letter: 'C', text: 'kotor' }
+      ],
+      answerIndex: 2,
+      explanation: 'Lawan kata (antonim) dari bersih adalah kotor.'
+    },
+    {
+      id: 30,
+      subject: 'bi',
+      topic: 'bi_huruf_kata',
+      topicBadge: '🔤 B. Indonesia • Nama Hewan',
+      questionText: 'Hewan berkaki empat yang biasa dipelihara dan suka makan ikan adalah...',
+      options: [
+        { letter: 'A', text: 'kucing' },
+        { letter: 'B', text: 'burung' },
+        { letter: 'C', text: 'ayam' }
+      ],
+      answerIndex: 0,
+      explanation: 'Kucing adalah hewan berkaki empat yang suka makan ikan.'
+    },
+
+    // ==================== BAHASA INDONESIA: KALIMAT, TANDA BACA & BACAAN (31 - 40) ====================
+    {
+      id: 31,
+      subject: 'bi',
+      topic: 'bi_kalimat_baca',
+      topicBadge: '💬 B. Indonesia • Tanda Baca',
+      questionText: 'Di akhir kalimat tanya seperti "Siapa namamu..." harus diberi tanda...',
+      options: [
+        { letter: 'A', text: 'titik (.)' },
+        { letter: 'B', text: 'tanya (?)' },
+        { letter: 'C', text: 'koma (,)' }
+      ],
+      answerIndex: 1,
+      explanation: 'Kalimat tanya selalu diakhiri dengan tanda tanya (?).'
+    },
+    {
+      id: 32,
+      subject: 'bi',
+      topic: 'bi_kalimat_baca',
+      topicBadge: '💬 B. Indonesia • Tanda Baca',
+      questionText: 'Kalimat berita "Ibu memasak nasi di dapur..." diakhiri dengan tanda...',
+      options: [
+        { letter: 'A', text: 'tanya (?)' },
+        { letter: 'B', text: 'seru (!)' },
+        { letter: 'C', text: 'titik (.)' }
+      ],
+      answerIndex: 2,
+      explanation: 'Kalimat berita diakhiri dengan tanda titik (.).'
+    },
+    {
+      id: 33,
+      subject: 'bi',
+      topic: 'bi_kalimat_baca',
+      topicBadge: '💬 B. Indonesia • Kata Ajaib',
+      questionText: 'Jika kita tidak sengaja menjatuhkan pensil teman, kita harus mengucapkan...',
+      options: [
+        { letter: 'A', text: 'maaf' },
+        { letter: 'B', text: 'terima kasih' },
+        { letter: 'C', text: 'permisi' }
+      ],
+      answerIndex: 0,
+      explanation: 'Saat berbuat salah atau tidak sengaja merepotkan orang lain, kita mengucapkan "maaf".'
+    },
+    {
+      id: 34,
+      subject: 'bi',
+      topic: 'bi_kalimat_baca',
+      topicBadge: '💬 B. Indonesia • Kata Ajaib',
+      questionText: 'Saat ingin meminta bantuan kakak mengambilkan buku, kita sebaiknya memakai kata...',
+      options: [
+        { letter: 'A', text: 'maaf' },
+        { letter: 'B', text: 'tolong' },
+        { letter: 'C', text: 'awas' }
+      ],
+      answerIndex: 1,
+      explanation: 'Saat meminta bantuan kepada orang lain, ucapkan kata "tolong" dengan sopan.'
+    },
+    {
+      id: 35,
+      subject: 'bi',
+      topic: 'bi_kalimat_baca',
+      topicBadge: '💬 B. Indonesia • Kata Ajaib',
+      questionText: 'Ketika melewati orang yang lebih tua yang sedang duduk, kita mengucapkan...',
+      options: [
+        { letter: 'A', text: 'selamat tidur' },
+        { letter: 'B', text: 'sampai jumpa' },
+        { letter: 'C', text: 'permisi' }
+      ],
+      answerIndex: 2,
+      explanation: 'Mengucapkan "permisi" saat lewat di depan orang lain menunjukkan sikap sopan santun.'
+    },
+    {
+      id: 36,
+      subject: 'bi',
+      topic: 'bi_kalimat_baca',
+      topicBadge: '💬 B. Indonesia • Menyusun Kalimat',
+      questionText: 'Susunan kalimat yang benar dari kata "membaca - Budi - buku" adalah...',
+      options: [
+        { letter: 'A', text: 'Budi membaca buku' },
+        { letter: 'B', text: 'Membaca buku Budi' },
+        { letter: 'C', text: 'Buku Budi membaca' }
+      ],
+      answerIndex: 0,
+      explanation: 'Susunan kalimat yang benar adalah subjek (Budi) + predikat (membaca) + objek (buku).'
+    },
+    {
+      id: 37,
+      subject: 'bi',
+      topic: 'bi_kalimat_baca',
+      topicBadge: '💬 B. Indonesia • Memahami Bacaan',
+      visualHtml:
+        '<div class="q-visual-card" style="text-align:left;">' +
+          '<div style="font-weight:800; margin-bottom:4px;">Bacalah cerita singkat ini!</div>' +
+          '<p style="margin:0; font-weight:700; color:#1e293b;">Pagi hari Rani menyiram bunga mawar di halaman rumah. Bunga mawar Rani berwarna merah dan harum.</p>' +
+        '</div>',
+      questionText: 'Kapan Rani menyiram bunga mawar?',
+      options: [
+        { letter: 'A', text: 'Malam hari' },
+        { letter: 'B', text: 'Pagi hari' },
+        { letter: 'C', text: 'Siang hari' }
+      ],
+      answerIndex: 1,
+      explanation: 'Pada cerita tertulis: "Pagi hari Rani menyiram bunga mawar di halaman rumah."'
+    },
+    {
+      id: 38,
+      subject: 'bi',
+      topic: 'bi_kalimat_baca',
+      topicBadge: '💬 B. Indonesia • Memahami Bacaan',
+      visualHtml:
+        '<div class="q-visual-card" style="text-align:left;">' +
+          '<div style="font-weight:800; margin-bottom:4px;">Bacalah cerita singkat ini!</div>' +
+          '<p style="margin:0; font-weight:700; color:#1e293b;">Pagi hari Rani menyiram bunga mawar di halaman rumah. Bunga mawar Rani berwarna merah dan harum.</p>' +
+        '</div>',
+      questionText: 'Apa warna bunga mawar milik Rani?',
+      options: [
+        { letter: 'A', text: 'Kuning' },
+        { letter: 'B', text: 'Putih' },
+        { letter: 'C', text: 'Merah' }
+      ],
+      answerIndex: 2,
+      explanation: 'Dalam bacaan disebutkan bahwa bunga mawar Rani berwarna merah.'
+    },
+    {
+      id: 39,
+      subject: 'bi',
+      topic: 'bi_kalimat_baca',
+      topicBadge: '💬 B. Indonesia • Menjaga Kesehatan',
+      questionText: 'Agar gigi tetap bersih dan tidak berlubang, kita harus rajin...',
+      options: [
+        { letter: 'A', text: 'menggosok gigi' },
+        { letter: 'B', text: 'makan permen terus' },
+        { letter: 'C', text: 'tidur larut malam' }
+      ],
+      answerIndex: 0,
+      explanation: 'Menggosok gigi secara teratur menjaga gigi tetap bersih dan sehat.'
+    },
+    {
+      id: 40,
+      subject: 'bi',
+      topic: 'bi_kalimat_baca',
+      topicBadge: '💬 B. Indonesia • Memperkenalkan Diri',
+      questionText: 'Kalimat yang tepat saat memperkenalkan nama diri di depan kelas adalah...',
+      options: [
+        { letter: 'A', text: 'Rumahku sangat besar.' },
+        { letter: 'B', text: 'Halo teman-teman, namaku Alvin.' },
+        { letter: 'C', text: 'Ayo kita bermain bola!' }
+      ],
+      answerIndex: 1,
+      explanation: 'Saat berkenalan, kita menyapa dan menyebutkan nama diri dengan sopan.'
     }
   ];
 
