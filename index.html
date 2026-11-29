@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PAS Semester 1 • PAI &amp; BP Kelas 1 SD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-wrap">
+        <div class="brand-icon" style="background: linear-gradient(135deg, #0ea5e9, #10b981);" aria-hidden="true">📝</div>
+        <div>
+          <div class="brand-title-row">
+            <h1>PAS Semester 1 • PAI &amp; BP Kelas 1 SD</h1>
+            <span class="badge-yellow">20 SOAL • TANPA AUDIO</span>
+            <span id="header-active-pkg" class="badge-active-pkg" style="display:none"></span>
+          </div>
+          <p class="brand-subtitle">Soal Penilaian Akhir Semester 1 • QR Code &amp; Pantau Real-Time HP Orang Tua</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- ==================== SCREEN 1: HOME ==================== -->
+    <section id="screen-home" class="screen active">
+      <div class="panel-card">
+        <div class="home-grid-top">
+          <div class="input-box">
+            <label for="input-child-name">👦 Nama Siswa (Kelas 1 SD)</label>
+            <input id="input-child-name" class="text-input" type="text" maxlength="32" placeholder="Alvin" />
+          </div>
+          <div class="input-box">
+            <label for="input-room-code">🔑 Kode Sesi (Room ID) Anak &amp; Orang Tua</label>
+            <div class="input-row">
+              <input id="input-room-code" class="text-input" type="text" maxlength="12" value="PAS1" style="text-transform: uppercase;" />
+              <button id="btn-random-room" type="button" class="btn-3d btn-white" style="white-space: nowrap;">🎲 Acak Kode</button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <strong class="font-kids" style="font-size: 1.1rem;">📚 Pilih Paket Soal PAS Semester 1:</strong>
+          <div id="pkg-grid" class="pkg-grid"></div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+          <strong class="font-kids" style="font-size: 1.05rem;">📱 Tautan &amp; QR Code Koneksi Perangkat</strong>
+          <button id="btn-toggle-github-cfg" type="button" class="btn-3d btn-white" style="padding: 7px 12px; font-size: 0.82rem;">
+            ⚙️ Atur Link GitHub / WA
+          </button>
+        </div>
+
+        <div id="github-cfg-box" style="display:none; background:#f8fafc; border:2px solid #e2e8f0; border-radius:16px; padding:14px; margin-bottom:14px;">
+          <div class="home-grid-top" style="margin-bottom:10px;">
+            <div class="input-box">
+              <label for="input-github-url">Link GitHub Pages (jika masih buka dari file lokal)</label>
+              <input id="input-github-url" class="text-input" type="url" placeholder="https://username.github.io/pas-pai-kelas1-alvin/" />
+            </div>
+            <div class="input-box">
+              <label for="input-parent-phone">Nomor WhatsApp Orang Tua (opsional)</label>
+              <input id="input-parent-phone" class="text-input" type="tel" placeholder="081234567890" />
+            </div>
+          </div>
+          <button id="btn-save-github-cfg" type="button" class="btn-3d btn-soft-sky">💾 Simpan Link</button>
+        </div>
+
+        <div class="quick-share-row">
+          <button id="btn-copy-child-link" type="button" class="btn-3d btn-soft-sky">📋 Salin Link Tab Anak</button>
+          <button id="btn-qr-child" type="button" class="btn-3d btn-soft-sky">📱 QR Code Tab Anak</button>
+          <button id="btn-copy-parent-link" type="button" class="btn-3d btn-soft-emerald">🔗 Link HP Orang Tua</button>
+          <button id="btn-qr-parent" type="button" class="btn-3d btn-soft-emerald">📲 QR Code HP Orang Tua</button>
+        </div>
+
+        <div class="mode-entry-grid">
+          <button id="btn-enter-child" type="button" class="btn-3d btn-sky mode-btn-large">
+            <span class="mode-btn-title">✏️ Mulai sebagai Anak</span>
+            <span class="mode-btn-desc">20 soal PAS Semester 1 (membaca mandiri tanpa audio), ada penjelasan langsung.</span>
+          </button>
+          <button id="btn-enter-parent" type="button" class="btn-3d btn-emerald mode-btn-large">
+            <span class="mode-btn-title">👨‍👩‍👧 Masuk sebagai Orang Tua</span>
+            <span class="mode-btn-desc">Pantau jawaban real-time dari HP, kirim stiker penyemangat &amp; lihat rekap nilai.</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 2: MODE ANAK ==================== -->
+    <section id="screen-child" class="screen">
+      <div class="session-topbar">
+        <div id="child-conn-pill" class="status-pill">
+          <span class="status-dot"></span>
+          <span id="child-conn-text">Menyiapkan Koneksi Sesi...</span>
+        </div>
+        <div class="topbar-actions">
+          <button id="btn-child-room-copy" type="button" class="btn-3d btn-white" style="padding:7px 12px; font-size:0.84rem;">SESI: PAS1</button>
+          <button id="btn-switch-to-parent" type="button" class="btn-3d btn-soft-emerald" style="padding:7px 12px; font-size:0.84rem;">Mode Orang Tua</button>
+          <button id="btn-child-home" type="button" class="btn-3d btn-white" style="padding:7px 12px; font-size:0.84rem;">🏠 Beranda</button>
+        </div>
+      </div>
+
+      <div class="student-progress-card">
+        <div class="progress-top-row">
+          <div>
+            <div id="child-pkg-label" class="font-kids" style="font-size:1.1rem; color:#0369a1;">PAS Semester 1 Lengkap</div>
+            <div style="font-size:0.86rem; font-weight:700; color:var(--text-muted);">
+              Siswa: <strong id="child-student-label" style="color:var(--text-dark);">Alvin</strong> •
+              <span id="child-answered-label">Terjawab: 0 dari 20 soal</span>
+            </div>
+          </div>
+          <div id="child-score-pill" class="score-pill">⭐ Nilai: 0</div>
+        </div>
+
+        <div class="progress-track">
+          <div id="child-progress-bar" class="progress-fill"></div>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end;">
+          <button id="btn-ask-help" type="button" class="btn-3d btn-soft-amber" style="padding:8px 14px; font-size:0.86rem;">
+            🙋‍♂️ Minta Bantuan Orang Tua
+          </button>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header-row">
+          <span id="q-topic-badge" class="q-topic-badge">✏️ Bagian I</span>
+          <span id="q-counter" class="q-counter" style="margin-bottom:0;">Soal 1 / 20</span>
+        </div>
+
+        <div id="q-visual-container" style="display:none; margin-bottom:14px;"></div>
+        <h2 id="q-text" class="q-text">Teks soal akan tampil di sini</h2>
+
+        <div id="options-stack" class="options-stack"></div>
+
+        <div id="feedback-banner" class="feedback-banner hidden">
+          <div>
+            <div id="feedback-title" class="font-kids" style="font-size:1.12rem;">🌟 MasyaAllah, Benar!</div>
+            <div id="feedback-desc" style="font-size:0.92rem; font-weight:700;">Penjelasan singkat</div>
+          </div>
+          <button id="btn-next-now" type="button" class="btn-3d btn-white" style="padding:8px 14px; font-size:0.85rem;">
+            ⏭️ Lanjut Sekarang
+          </button>
+        </div>
+
+        <div class="q-nav-footer">
+          <button id="btn-prev-q" type="button" class="btn-3d btn-white">⬅️ Sebelumnya</button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="btn-next-q" type="button" class="btn-3d btn-sky">Berikutnya ➡️</button>
+            <button id="btn-finish-now" type="button" class="btn-3d btn-orange" style="display:none;">🏆 Lihat Hasil Akhir</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 3: MODE ORANG TUA ==================== -->
+    <section id="screen-parent" class="screen">
+      <div class="session-topbar">
+        <div id="parent-conn-pill" class="status-pill">
+          <span class="status-dot"></span>
+          <span id="parent-conn-text">Menyiapkan Koneksi Sesi...</span>
+        </div>
+        <div class="topbar-actions">
+          <span id="parent-room-pill" class="status-pill">SESI: PAS1</span>
+          <button id="btn-switch-to-child" type="button" class="btn-3d btn-soft-sky" style="padding:7px 12px; font-size:0.84rem;">Mode Anak</button>
+          <button id="btn-parent-home" type="button" class="btn-3d btn-white" style="padding:7px 12px; font-size:0.84rem;">🏠 Beranda</button>
+        </div>
+      </div>
+
+      <div id="help-alert-banner" class="help-alert-banner">
+        <span id="help-alert-text">🙋‍♂️ Alvin meminta bantuan pada Soal 1!</span>
+        <button id="btn-dismiss-help" type="button" class="btn-3d btn-white" style="padding:6px 12px; font-size:0.8rem;">Oke, Mengerti</button>
+      </div>
+
+      <div class="panel-card">
+        <div class="parent-toolbar">
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button id="btn-parent-qr-child" type="button" class="btn-3d btn-soft-sky">📱 QR Code Anak</button>
+            <button id="btn-parent-copy-child" type="button" class="btn-3d btn-white">📋 Salin Link Anak</button>
+            <button id="btn-parent-reset" type="button" class="btn-3d btn-soft-amber">🔄 Reset Jawaban</button>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <label for="select-parent-pkg" style="font-weight:800; font-size:0.86rem;">Paket:</label>
+            <select id="select-parent-pkg" class="voice-select"></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div id="metric-score" class="metric-val">0</div>
+          <div class="metric-lbl">Nilai Sementara</div>
+        </div>
+        <div class="metric-card">
+          <div id="metric-progress" class="metric-val" style="color:#4f46e5;">0/20</div>
+          <div class="metric-lbl">Progres Terjawab</div>
+        </div>
+        <div class="metric-card">
+          <div id="metric-correct-wrong" class="metric-val" style="color:#059669;">0 / 0</div>
+          <div class="metric-lbl">Benar / Salah</div>
+        </div>
+        <div class="metric-card">
+          <div id="metric-active-q" class="metric-val" style="color:#d97706;">Soal 1</div>
+          <div class="metric-lbl">Posisi Soal Aktif</div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <strong class="font-kids" style="font-size:1.08rem;">💌 Kirim Stiker Penyemangat ke Layar Anak</strong>
+        <div id="stickers-grid" class="stickers-grid"></div>
+      </div>
+
+      <div class="panel-card">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+          <strong class="font-kids" style="font-size:1.1rem;">📋 Rincian Soal (Live)</strong>
+          <div id="filter-tabs" class="filter-tabs" style="margin-bottom:0;">
+            <button type="button" class="filter-tab active" data-filter="all">Semua</button>
+            <button type="button" class="filter-tab" data-filter="wrong">Salah / Bimbingan</button>
+            <button type="button" class="filter-tab" data-filter="correct">Benar</button>
+            <button type="button" class="filter-tab" data-filter="unanswered">Belum Dijawab</button>
+          </div>
+        </div>
+        <div id="parent-questions-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal-qr" class="modal-overlay">
+    <div class="modal-box animate-pop">
+      <h2 id="modal-qr-title" class="font-kids" style="font-size:1.4rem;">📱 QR Code Latihan</h2>
+      <p id="modal-qr-subtitle" style="font-size:0.9rem; color:var(--text-muted); margin-top:4px;">
+        Scan QR Code ini dengan kamera HP untuk langsung masuk sesi.
+      </p>
+      <div id="modal-qr-box" class="qr-frame"></div>
+      <div id="modal-qr-url" class="url-box"></div>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <button id="btn-modal-qr-copy" type="button" class="btn-3d btn-sky">📋 Salin Link</button>
+        <button id="btn-modal-qr-close" type="button" class="btn-3d btn-white">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-finish" class="modal-overlay">
+    <div class="modal-box animate-pop">
+      <div style="font-size:3rem;">🏆🎉</div>
+      <h2 class="font-kids" style="font-size:1.6rem;">Alhamdulillah Hebat, <span id="finish-student-name">Alvin</span>!</h2>
+      <div class="final-score-box">
+        <div style="font-size:0.82rem; font-weight:800; color:#0369a1;">NILAI AKHIR KAMU</div>
+        <div id="finish-score-num" class="final-score-num">100</div>
+        <div id="finish-summary-text" style="font-weight:800; color:#334155;">Benar 20 dari 20 soal</div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <a id="btn-finish-wa" href="#" target="_blank" rel="noopener" class="btn-3d btn-whatsapp">
+          💬 Kirim Hasil ke WhatsApp Orang Tua
+        </a>
+        <button id="btn-finish-replay" type="button" class="btn-3d btn-sky">🔄 Ulangi Latihan</button>
+        <button id="btn-finish-close" type="button" class="btn-3d btn-white">Selesai &amp; Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-sticker" class="modal-overlay">
+    <div class="modal-box animate-pop" style="border: 4px solid #facc15; background: linear-gradient(180deg, #fffbeb, #ffffff);">
+      <div style="font-size:0.82rem; font-weight:800; color:#b45309; letter-spacing:0.05em;">💌 PESAN DARI AYAH / BUNDA</div>
+      <div id="sticker-emoji" style="font-size:4.2rem; margin:10px 0;">🌟</div>
+      <h2 id="sticker-text" class="font-kids" style="font-size:1.5rem; color:#0f172a; margin-bottom:16px;">MasyaAllah, Semangat!</h2>
+      <button id="btn-sticker-close" type="button" class="btn-3d btn-orange">Terima Kasih! 💖</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="js/questions.js"></script>
+  <script src="js/sync.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
