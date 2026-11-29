@@ -17,10 +17,10 @@
         <div>
           <div class="brand-title-row">
             <h1>PAS Semester 1 • PAI &amp; Bahasa Indonesia</h1>
-            <span class="badge-yellow">40 SOAL • TANPA AUDIO</span>
+            <span class="badge-yellow">40 SOAL • AUDIO NARATOR</span>
             <span id="header-active-pkg" class="badge-active-pkg" style="display:none"></span>
           </div>
-          <p class="brand-subtitle">20 Soal PAI &amp; BP + 20 Soal Bahasa Indonesia Kelas 1 SD • QR Code &amp; Pantau HP Orang Tua</p>
+          <p class="brand-subtitle">20 Soal PAI &amp; BP + 20 Soal Bahasa Indonesia Kelas 1 SD • Suara Narator Indonesia • Pantau HP Orang Tua</p>
         </div>
       </div>
     </div>
@@ -47,6 +47,16 @@
         <div>
           <strong class="font-kids" style="font-size: 1.1rem;">📚 Pilih Mata Pelajaran:</strong>
           <div id="pkg-grid" class="pkg-grid" style="grid-template-columns: repeat(2, 1fr);"></div>
+        </div>
+
+        <div class="narrator-settings-bar">
+          <div class="voice-select-wrap">
+            <label for="select-id-voice" style="font-weight: 800; font-size: 0.86rem;">🎙️ Suara Narator Indonesia:</label>
+            <select id="select-id-voice" class="voice-select"></select>
+          </div>
+          <button id="btn-test-voice" type="button" class="btn-3d btn-soft-amber" style="padding: 8px 14px; font-size: 0.85rem;">
+            🔊 Tes Intonasi Suara
+          </button>
         </div>
       </div>
 
@@ -81,8 +91,8 @@
 
         <div class="mode-entry-grid">
           <button id="btn-enter-child" type="button" class="btn-3d btn-sky mode-btn-large">
-            <span class="mode-btn-title">✏️ Mulai sebagai Anak</span>
-            <span class="mode-btn-desc">Soal PAI &amp; Bahasa Indonesia (membaca mandiri tanpa audio), ada penjelasan langsung.</span>
+            <span class="mode-btn-title">🎧 Mulai sebagai Anak (Audio)</span>
+            <span class="mode-btn-desc">Soal PAI &amp; Bahasa Indonesia dibacakan narator Indonesia (A, B, C), ada penjelasan langsung.</span>
           </button>
           <button id="btn-enter-parent" type="button" class="btn-3d btn-emerald mode-btn-large">
             <span class="mode-btn-title">👨‍👩‍👧 Masuk sebagai Orang Tua</span>
@@ -132,8 +142,22 @@
       <div class="question-card">
         <div class="q-header-row">
           <span id="q-topic-badge" class="q-topic-badge">✏️ Bagian I</span>
-          <span id="q-counter" class="q-counter" style="margin-bottom:0;">Soal 1 / 20</span>
+          <div class="q-audio-bar">
+            <button id="btn-speak-question" type="button" class="btn-3d btn-orange" style="padding:8px 16px; font-size:0.9rem;">
+              🔊 Dengarkan Soal
+            </button>
+            <button id="btn-toggle-auto" type="button" class="btn-3d btn-soft-sky" style="padding:8px 12px; font-size:0.84rem;">
+              Auto: ON
+            </button>
+            <select id="select-speed" class="voice-select" style="flex:0 0 auto; width:auto;" aria-label="Kecepatan suara">
+              <option value="slow">🐢 Pelan</option>
+              <option value="normal" selected>😊 Normal</option>
+              <option value="fast">⚡ Cepat</option>
+            </select>
+          </div>
         </div>
+
+        <div id="q-counter" class="q-counter">Soal 1 / 20</div>
 
         <div id="q-visual-container" style="display:none; margin-bottom:14px;"></div>
         <h2 id="q-text" class="q-text">Teks soal akan tampil di sini</h2>
@@ -280,6 +304,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <script src="js/questions.js"></script>
+  <script src="js/audio.js"></script>
   <script src="js/sync.js"></script>
   <script src="js/app.js"></script>
 </body>
