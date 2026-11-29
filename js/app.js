@@ -2,13 +2,14 @@
   'use strict';
 
   var DATA = global.QUIZ_DATA;
+  var AUDIO = global.QuizAudio;
   var SYNC = global.QuizSync;
 
   var STICKERS = [
-    { emoji: '🌟', text: 'MasyaAllah, Semangat!' },
-    { emoji: '👏', text: 'Anak Saleh & Pintar!' },
-    { emoji: '🏆', text: 'Juara PAS Kelas 1!' },
-    { emoji: '📖', text: 'Baca Soal Pelan-Pelan Ya!' }
+    { emoji: '🌟', text: 'MasyaAllah, Semangat!', speech: 'MasyaAllah, ada pesan penyemangat dari Ayah dan Bunda! Semangat belajar ya!' },
+    { emoji: '👏', text: 'Anak Saleh & Pintar!', speech: 'Alhamdulillah! Ayah dan Bunda bangga. Kamu anak saleh dan pintar!' },
+    { emoji: '🏆', text: 'Juara PAS Kelas 1!', speech: 'Keren sekali! Kamu juara PAS kelas satu!' },
+    { emoji: '📖', text: 'Baca Soal Pelan-Pelan Ya!', speech: 'Ayo simak soalnya pelan-pelan dengan baik ya sayang!' }
   ];
 
   var state = {
@@ -19,6 +20,8 @@
     questions: [],
     currentIndex: 0,
     answers: {},
+    autoAudio: true,
+    speed: 'normal',
     parentFilter: 'all',
     lastModalUrl: ''
   };
@@ -129,6 +132,30 @@
     badge.style.display = 'inline-block';
   }
 
+  function populateVoiceDropdown() {
+    var sel = $('select-id-voice');
+    if (!sel) return;
+    var voices = AUDIO.getAvailableIndonesianVoices();
+    sel.innerHTML = '';
+
+    if (!voices.length) {
+      var opt = document.createElement('option');
+      opt.value = '';
+      opt.textContent = 'Suara Default Browser (id-ID)';
+      sel.appendChild(opt);
+      return;
+    }
+
+    var currentUri = AUDIO.getPreferredIdVoiceURI();
+    voices.forEach(function (v) {
+      var option = document.createElement('option');
+      option.value = v.voiceURI;
+      option.textContent = v.name + ' (' + v.lang + ')';
+      if (v.voiceURI === currentUri) option.selected = true;
+      sel.appendChild(option);
+    });
+  }
+
   function renderHomePackages() {
     var grid = $('pkg-grid');
     if (!grid) return;
@@ -162,6 +189,7 @@
       }
 
       card.addEventListener('click', function () {
+        AUDIO.playClick();
         state.packageId = pkg.id;
         renderHomePackages();
       });
@@ -191,7 +219,7 @@
       : '📲 QR Code HP Orang Tua (Sesi ' + state.room + ')';
 
     $('modal-qr-subtitle').textContent = role === 'anak'
-      ? 'Scan di HP / Tablet anak untuk langsung membuka soal PAS PAI.'
+      ? 'Scan di HP / Tablet anak untuk langsung membuka soal PAS.'
       : 'Scan di HP Orang Tua untuk memantau jawaban anak secara real-time.';
 
     $('modal-qr-url').textContent = url;
@@ -234,6 +262,8 @@
   }
 
   function enterChildMode() {
+    AUDIO.unlock();
+    AUDIO.playClick();
     syncInputsToState();
     clearTimeout(autoAdvanceTimer);
 
@@ -263,6 +293,7 @@
       showStickerPopup(msg.sticker);
     } else if (msg.type === 'CHANGE_PACKAGE' && msg.packageId) {
       clearTimeout(autoAdvanceTimer);
+      AUDIO.stop();
       state.packageId = msg.packageId;
       state.questions = getQuestionsForPackage(state.packageId);
       state.currentIndex = 0;
@@ -270,9 +301,10 @@
       updateHeaderBadge();
       renderChildQuestion();
       broadcastChildState();
-      showToast('Orang tua mengganti paket soal.');
+      showToast('Orang tua mengganti mata pelajaran.');
     } else if (msg.type === 'RESET_ANSWERS') {
       clearTimeout(autoAdvanceTimer);
+      AUDIO.stop();
       state.currentIndex = 0;
       state.answers = {};
       renderChildQuestion();
@@ -282,9 +314,34 @@
   }
 
   function showStickerPopup(sticker) {
+    AUDIO.playSticker();
     $('sticker-emoji').textContent = sticker.emoji || '🌟';
     $('sticker-text').textContent = sticker.text || 'MasyaAllah, Semangat!';
     $('modal-sticker').classList.add('open');
+    if (sticker.speech) AUDIO.speakText(sticker.speech, 'id-ID');
+  }
+
+  function speakActiveQuestion() {
+    var q = state.questions[state.currentIndex];
+    if (!q) return;
+
+    var btn = $('btn-speak-question');
+    AUDIO.speakQuestion(q, {
+      includeOptions: true,
+      speed: state.speed,
+      onStart: function () {
+        if (btn) {
+          btn.classList.add('animate-speaking');
+          btn.textContent = '🔊 Membacakan...';
+        }
+      },
+      onEnd: function () {
+        if (btn) {
+          btn.classList.remove('animate-speaking');
+          btn.textContent = '🔊 Dengarkan Soal';
+        }
+      }
+    });
   }
 
   function renderChildQuestion() {
@@ -327,7 +384,6 @@
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'option-card-btn opt-pastel-' + opt.letter;
-      btn.style.paddingRight = '16px';
       btn.disabled = isAnswered;
 
       if (isAnswered) {
@@ -345,7 +401,19 @@
         handleChildSelectOption(idx);
       });
 
+      var miniAudio = document.createElement('button');
+      miniAudio.type = 'button';
+      miniAudio.className = 'option-speak-mini';
+      miniAudio.title = 'Dengarkan ' + opt.letter;
+      miniAudio.textContent = '🔊';
+      miniAudio.addEventListener('click', function (e) {
+        e.stopPropagation();
+        AUDIO.unlock();
+        AUDIO.speakText(opt.speech || opt.text, opt.lang || 'id-ID');
+      });
+
       row.appendChild(btn);
+      row.appendChild(miniAudio);
       stack.appendChild(row);
     });
 
@@ -355,7 +423,7 @@
       var correctOpt = q.options[q.answerIndex];
       banner.className = 'feedback-banner ' + (isRight ? 'correct' : 'wrong');
       $('feedback-title').textContent = isRight
-        ? '🌟 MasyaAllah, Benar!'
+        ? '🌟 Hebat! Jawabanmu Benar!'
         : '💡 Jawaban yang tepat: ' + correctOpt.letter + '. ' + correctOpt.text;
       $('feedback-desc').textContent = q.explanation;
     } else {
@@ -366,13 +434,27 @@
     var isLast = state.currentIndex >= state.questions.length - 1;
     $('btn-next-q').style.display = isLast ? 'none' : 'inline-flex';
     $('btn-finish-now').style.display = (isLast || metrics.answered === metrics.total) ? 'inline-flex' : 'none';
+
+    if (!isAnswered && state.autoAudio) {
+      setTimeout(function () {
+        if (state.role === 'anak' && !Object.prototype.hasOwnProperty.call(state.answers, q.id)) {
+          speakActiveQuestion();
+        }
+      }, 250);
+    }
   }
 
   function handleChildSelectOption(optIndex) {
     var q = state.questions[state.currentIndex];
     if (!q || Object.prototype.hasOwnProperty.call(state.answers, q.id)) return;
 
+    AUDIO.unlock();
+    AUDIO.stop();
     state.answers[q.id] = optIndex;
+
+    if (optIndex === q.answerIndex) AUDIO.playCorrect();
+    else AUDIO.playWrong();
+
     renderChildQuestion();
     broadcastChildState();
 
@@ -391,6 +473,9 @@
 
   function openFinishModal() {
     clearTimeout(autoAdvanceTimer);
+    AUDIO.stop();
+    AUDIO.playFanfare();
+
     var metrics = computeMetrics(state.questions, state.answers);
     var settings = SYNC.getSettings();
     $('finish-student-name').textContent = state.childName;
@@ -398,10 +483,19 @@
     $('finish-summary-text').textContent = 'Benar ' + metrics.correct + ' dari ' + metrics.total + ' soal';
     $('btn-finish-wa').href = SYNC.buildWhatsAppSummaryUrl(buildSyncPayload(), settings.parentPhone);
     $('modal-finish').classList.add('open');
+
+    AUDIO.speakText(
+      'Hore! Hebat sekali ' + state.childName + '! Nilai akhir kamu adalah ' + metrics.score + '.',
+      'id-ID'
+    );
   }
 
   function enterParentMode() {
+    AUDIO.unlock();
+    AUDIO.playClick();
     clearTimeout(autoAdvanceTimer);
+    AUDIO.stop();
+
     syncInputsToState();
     state.role = 'ortu';
     state.questions = getQuestionsForPackage(state.packageId);
@@ -446,6 +540,7 @@
       btn.innerHTML = '<span style="font-size:1.6rem;">' + stk.emoji + '</span><span style="font-size:0.8rem;">' + stk.text + '</span>';
 
       btn.addEventListener('click', function () {
+        AUDIO.playClick();
         SYNC.send({ type: 'SEND_STICKER', sticker: stk });
         showToast('Stiker "' + stk.text + '" dikirim ke layar anak!');
       });
@@ -467,6 +562,7 @@
       populateParentPackageSelect();
       renderParentDashboard();
     } else if (msg.type === 'HELP_REQUEST') {
+      AUDIO.playHelp();
       var qNum = (typeof msg.questionIndex === 'number' ? msg.questionIndex + 1 : 1);
       $('help-alert-text').textContent = '🙋‍♂️ ' + (msg.childName || state.childName) + ' meminta bantuan pada Soal ' + qNum + '!';
       $('help-alert-banner').classList.add('show');
@@ -528,6 +624,7 @@
 
   function goHome() {
     clearTimeout(autoAdvanceTimer);
+    AUDIO.stop();
     SYNC.disconnect();
     state.role = 'home';
     updateHeaderBadge();
@@ -536,10 +633,23 @@
 
   function bindEvents() {
     $('btn-random-room').addEventListener('click', function () {
+      AUDIO.playClick();
       var code = SYNC.generateRoomCode();
       $('input-room-code').value = code;
       syncInputsToState();
       showToast('Kode Sesi baru: ' + code);
+    });
+
+    $('select-id-voice').addEventListener('change', function (e) {
+      AUDIO.setPreferredIdVoice(e.target.value);
+    });
+
+    $('btn-test-voice').addEventListener('click', function () {
+      AUDIO.unlock();
+      AUDIO.speakSequence([
+        { lang: 'id-ID', text: 'Assalamualaikum! Ayo belajar Pendidikan Agama Islam dan Bahasa Indonesia bersama.', pauseAfter: 160 },
+        { lang: 'id-ID', text: 'A, B, C, semangat belajar ya!', pauseAfter: 100 }
+      ], { speed: state.speed });
     });
 
     $('btn-toggle-github-cfg').addEventListener('click', function () {
@@ -580,12 +690,30 @@
     });
 
     $('btn-ask-help').addEventListener('click', function () {
+      AUDIO.playHelp();
       SYNC.send({ type: 'HELP_REQUEST', childName: state.childName, questionIndex: state.currentIndex });
       showToast('Permintaan bantuan dikirim ke HP Orang Tua!');
     });
 
+    $('btn-speak-question').addEventListener('click', function () {
+      AUDIO.unlock();
+      speakActiveQuestion();
+    });
+
+    $('btn-toggle-auto').addEventListener('click', function () {
+      state.autoAudio = !state.autoAudio;
+      $('btn-toggle-auto').textContent = 'Auto: ' + (state.autoAudio ? 'ON' : 'OFF');
+      showToast(state.autoAudio ? 'Suara pembaca otomatis diaktifkan.' : 'Suara pembaca otomatis dimatikan.');
+    });
+
+    $('select-speed').addEventListener('change', function (e) {
+      state.speed = e.target.value;
+      AUDIO.setSpeedMode(state.speed);
+    });
+
     $('btn-prev-q').addEventListener('click', function () {
       if (state.currentIndex > 0) {
+        AUDIO.stop();
         clearTimeout(autoAdvanceTimer);
         state.currentIndex -= 1;
         renderChildQuestion();
@@ -595,6 +723,7 @@
 
     $('btn-next-q').addEventListener('click', function () {
       if (state.currentIndex + 1 < state.questions.length) {
+        AUDIO.stop();
         clearTimeout(autoAdvanceTimer);
         state.currentIndex += 1;
         renderChildQuestion();
@@ -604,6 +733,7 @@
 
     $('btn-next-now').addEventListener('click', function () {
       clearTimeout(autoAdvanceTimer);
+      AUDIO.stop();
       if (state.currentIndex + 1 < state.questions.length) {
         state.currentIndex += 1;
         renderChildQuestion();
@@ -681,12 +811,16 @@
     var settings = SYNC.getSettings();
     state.childName = settings.childName || 'Alvin';
     state.room = settings.room || 'PAS1';
+    state.speed = AUDIO.getSpeedMode();
 
     $('input-child-name').value = state.childName;
     $('input-room-code').value = state.room;
     $('input-github-url').value = settings.githubUrl || '';
     $('input-parent-phone').value = settings.parentPhone || '';
+    $('select-speed').value = state.speed;
 
+    global.onQuizVoicesUpdated = populateVoiceDropdown;
+    populateVoiceDropdown();
     bindEvents();
 
     var params = new URLSearchParams(global.location.search);

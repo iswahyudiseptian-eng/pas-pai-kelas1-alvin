@@ -62,6 +62,9 @@
           '<div class="q-visual-caption">Huruf ba berharakat dammah</div>' +
         '</div>',
       questionText: 'Huruf hijaiah tersebut dibaca ....',
+      narration: [
+        { lang: 'id-ID', text: 'Perhatikan huruf hijaiah ba berharakat dammah. Huruf hijaiah tersebut dibaca?' }
+      ],
       options: [
         { letter: 'A', text: 'bi' },
         { letter: 'B', text: 'ba' },
@@ -182,6 +185,9 @@
           '</ul>' +
         '</div>',
       questionText: 'Yang sesuai dengan pernyataan tersebut adalah ....',
+      narration: [
+        { lang: 'id-ID', text: 'Perhatikan pernyataan berikut: manusia biasa, seorang laki-laki, menerima wahyu, menyuruh umat untuk menyembah Allah, dan mempunyai mukjizat. Yang sesuai dengan pernyataan tersebut adalah?' }
+      ],
       options: [
         { letter: 'A', text: 'malaikat Allah' },
         { letter: 'B', text: 'utusan Allah' },
@@ -264,10 +270,13 @@
       topic: 'bagian_3',
       topicBadge: '🌟 Bagian III • Nomor 16',
       questionText: 'Tulislah kata "banu" dengan huruf hijaiah!',
+      narration: [
+        { lang: 'id-ID', text: 'Tulislah kata banu dengan huruf hijaiah!' }
+      ],
       options: [
-        { letter: 'A', text: 'بَ نُ  (ba fathah, nu dammah)' },
-        { letter: 'B', text: 'بِ نَ  (bi kasrah, na fathah)' },
-        { letter: 'C', text: 'بُ نِ  (bu dammah, ni kasrah)' }
+        { letter: 'A', text: 'بَ نُ  (ba fathah, nu dammah)', speech: 'ba fathah, nu dammah' },
+        { letter: 'B', text: 'بِ نَ  (bi kasrah, na fathah)', speech: 'bi kasrah, na fathah' },
+        { letter: 'C', text: 'بُ نِ  (bu dammah, ni kasrah)', speech: 'bu dammah, ni kasrah' }
       ],
       answerIndex: 0,
       explanation: 'Kata "banu" ditulis dengan huruf ba berharakat fathah (بَ) dan nun berharakat dammah (نُ) → بَ نُ.'
@@ -568,6 +577,9 @@
           '<p style="margin:0; font-weight:700; color:#1e293b;">Pagi hari Rani menyiram bunga mawar di halaman rumah. Bunga mawar Rani berwarna merah dan harum.</p>' +
         '</div>',
       questionText: 'Kapan Rani menyiram bunga mawar?',
+      narration: [
+        { lang: 'id-ID', text: 'Bacalah cerita singkat ini. Pagi hari Rani menyiram bunga mawar di halaman rumah. Bunga mawar Rani berwarna merah dan harum. Pertanyaannya: Kapan Rani menyiram bunga mawar?' }
+      ],
       options: [
         { letter: 'A', text: 'Malam hari' },
         { letter: 'B', text: 'Pagi hari' },
@@ -587,6 +599,9 @@
           '<p style="margin:0; font-weight:700; color:#1e293b;">Pagi hari Rani menyiram bunga mawar di halaman rumah. Bunga mawar Rani berwarna merah dan harum.</p>' +
         '</div>',
       questionText: 'Apa warna bunga mawar milik Rani?',
+      narration: [
+        { lang: 'id-ID', text: 'Berdasarkan cerita Rani menyiram bunga mawar di halaman rumah, apa warna bunga mawar milik Rani?' }
+      ],
       options: [
         { letter: 'A', text: 'Kuning' },
         { letter: 'B', text: 'Putih' },
