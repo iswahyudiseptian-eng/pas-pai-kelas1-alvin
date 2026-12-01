@@ -1,4 +1,10 @@
-# PAS Semester 1 • Gabungan PAI & Bahasa Indonesia Kelas 1 SD (40 Soal Tanpa Audio)
+# PAS Semester 1 • Kelas 1 SD (Adab, Bahasa Banjar, PAI & Bahasa Indonesia)
 
-Aplikasi latihan soal **Penilaian Akhir Semester 1 (PAS 1) Kelas 1 SD** gabungan dua mata pelajaran (**20 Soal PAI & BP** dari buku siswa hal. 93–96 + **20 Soal Bahasa Indonesia**), **tanpa fitur audio/suara** sehingga anak berlatih membaca mandiri, dilengkapi **QR Code** dan **pantau real-time HP Orang Tua**.
+Aplikasi latihan soal **Penilaian Akhir Semester 1 (PAS 1) Kelas 1 SD** dengan 4 mata pelajaran (masing-masing 20 soal = **80 Soal**):
+- **🤲 Adab & Budi Pekerti** (20 soal)
+- **🛶 Bahasa Banjar** (20 soal)
+- **🕌 Pendidikan Agama Islam (PAI)** (20 soal dari buku siswa hal. 93–96)
+- **📕 Bahasa Indonesia** (20 soal)
+
+Dilengkapi **Audio Narator Bahasa Indonesia** (langsung membacakan A, B, C), **QR Code**, dan **pantau real-time HP Orang Tua**.
 
