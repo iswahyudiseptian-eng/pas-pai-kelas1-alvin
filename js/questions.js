@@ -14,9 +14,9 @@
     {
       id: 'banjar_all',
       title: 'Bahasa Banjar',
-      subtitle: 'Kosakata Keluarga, Warna, Angka & Sopan',
+      subtitle: 'Keluarga, Warna, Benda Sekitar & Sopan',
       icon: '🛶',
-      countLabel: '20 Soal',
+      countLabel: '30 Soal',
       accent: '#ea580c',
       bg: '#ffedd5'
     },
@@ -43,7 +43,7 @@
       title: 'Gabungan (Adab Sehari-hari + B. Banjar)',
       subtitle: 'Latihan 2 Mapel Baru Sekaligus',
       icon: '✨',
-      countLabel: '40 Soal',
+      countLabel: '50 Soal',
       accent: '#7c3aed',
       bg: '#f3e8ff',
       isAll: true
@@ -53,7 +53,7 @@
       title: 'Semua Mapel PAS 1 (4 Mapel)',
       subtitle: 'Adab Sehari-hari, B. Banjar, PAI & B. Indonesia',
       icon: '📚',
-      countLabel: '80 Soal',
+      countLabel: '90 Soal',
       accent: '#0284c7',
       bg: '#e0f2fe',
       isAll: true
@@ -1239,6 +1239,148 @@
       ],
       answerIndex: 1,
       explanation: '"Ulun" artinya saya, dan "handak" artinya ingin/mau. Jadi "Ulun handak belajar" artinya Saya ingin belajar.'
+    },
+
+    // ==================== BAHASA BANJAR: BENDA DI SEKITAR KITA (81 - 90) ====================
+    {
+      id: 81,
+      subject: 'banjar',
+      topic: 'banjar_all',
+      topicBadge: '🚪 Bahasa Banjar • Benda di Rumah',
+      questionText: 'Sebelum masuk ke rumah, kita membuka pintu terlebih dahulu. Dalam bahasa Banjar, "Pintu" disebut...',
+      options: [
+        { letter: 'A', text: 'Lawang' },
+        { letter: 'B', text: 'Lalungkang' },
+        { letter: 'C', text: 'Tawing' }
+      ],
+      answerIndex: 0,
+      explanation: 'Dalam bahasa Banjar, pintu disebut "Lawang".'
+    },
+    {
+      id: 82,
+      subject: 'banjar',
+      topic: 'banjar_all',
+      topicBadge: '🪟 Bahasa Banjar • Benda di Rumah',
+      questionText: 'Di pagi hari, Uma membuka "Lalungkang" agar udara segar masuk ke kamar. "Lalungkang" artinya...',
+      options: [
+        { letter: 'A', text: 'Pintu' },
+        { letter: 'B', text: 'Jendela' },
+        { letter: 'C', text: 'Atap' }
+      ],
+      answerIndex: 1,
+      explanation: 'Lalungkang dalam bahasa Banjar artinya jendela.'
+    },
+    {
+      id: 83,
+      subject: 'banjar',
+      topic: 'banjar_all',
+      topicBadge: '🏠 Bahasa Banjar • Benda di Rumah',
+      questionText: 'Kata "Tawing" dalam bahasa Banjar artinya adalah...',
+      options: [
+        { letter: 'A', text: 'Lantai' },
+        { letter: 'B', text: 'Tangga' },
+        { letter: 'C', text: 'Dinding rumah' }
+      ],
+      answerIndex: 2,
+      explanation: 'Tawing artinya dinding rumah.'
+    },
+    {
+      id: 84,
+      subject: 'banjar',
+      topic: 'banjar_all',
+      topicBadge: '🛏️ Bahasa Banjar • Benda di Kamar',
+      questionText: 'Tempat tidur yang empuk untuk berbaring dalam bahasa Banjar disebut...',
+      options: [
+        { letter: 'A', text: 'Tilam' },
+        { letter: 'B', text: 'Sasapu' },
+        { letter: 'C', text: 'Kuali' }
+      ],
+      answerIndex: 0,
+      explanation: 'Tilam dalam bahasa Banjar artinya kasur atau alas tidur.'
+    },
+    {
+      id: 85,
+      subject: 'banjar',
+      topic: 'banjar_all',
+      topicBadge: '🧹 Bahasa Banjar • Benda Kebersihan',
+      questionText: 'Alat untuk membersihkan lantai rumah yang berdebu dalam bahasa Banjar adalah...',
+      options: [
+        { letter: 'A', text: 'Lading' },
+        { letter: 'B', text: 'Sasapu' },
+        { letter: 'C', text: 'Salawar' }
+      ],
+      answerIndex: 1,
+      explanation: 'Sasapu artinya sapu dalam bahasa Banjar.'
+    },
+    {
+      id: 86,
+      subject: 'banjar',
+      topic: 'banjar_all',
+      topicBadge: '🔪 Bahasa Banjar • Benda di Dapur',
+      questionText: 'Saat memotong buah di dapur, Uma menggunakan "Lading". "Lading" artinya adalah...',
+      options: [
+        { letter: 'A', text: 'Sendok' },
+        { letter: 'B', text: 'Piring' },
+        { letter: 'C', text: 'Pisau' }
+      ],
+      answerIndex: 2,
+      explanation: 'Lading dalam bahasa Banjar artinya pisau.'
+    },
+    {
+      id: 87,
+      subject: 'banjar',
+      topic: 'banjar_all',
+      topicBadge: '🍳 Bahasa Banjar • Benda di Dapur',
+      questionText: 'Alat masak di dapur untuk menggoreng ikan dalam bahasa Banjar disebut...',
+      options: [
+        { letter: 'A', text: 'Kuali' },
+        { letter: 'B', text: 'Lawang' },
+        { letter: 'C', text: 'Tilam' }
+      ],
+      answerIndex: 0,
+      explanation: 'Kuali artinya wajan atau penggorengan.'
+    },
+    {
+      id: 88,
+      subject: 'banjar',
+      topic: 'banjar_all',
+      topicBadge: '👖 Bahasa Banjar • Pakaian',
+      questionText: 'Dalam bahasa Banjar, pakaian "Celana" disebut...',
+      options: [
+        { letter: 'A', text: 'Kupiah' },
+        { letter: 'B', text: 'Salawar' },
+        { letter: 'C', text: 'Tapih' }
+      ],
+      answerIndex: 1,
+      explanation: 'Salawar artinya celana dalam bahasa Banjar.'
+    },
+    {
+      id: 89,
+      subject: 'banjar',
+      topic: 'banjar_all',
+      topicBadge: '🧢 Bahasa Banjar • Pakaian',
+      questionText: 'Abah memakai "Kupiah" saat hendak pergi salat ke masjid. "Kupiah" artinya...',
+      options: [
+        { letter: 'A', text: 'Sepatu' },
+        { letter: 'B', text: 'Kemeja' },
+        { letter: 'C', text: 'Peci / Kopiah' }
+      ],
+      answerIndex: 2,
+      explanation: 'Kupiah dalam bahasa Banjar artinya peci atau kopiah.'
+    },
+    {
+      id: 90,
+      subject: 'banjar',
+      topic: 'banjar_all',
+      topicBadge: '🛶 Bahasa Banjar • Kendaraan Sungai',
+      questionText: 'Alat transportasi tradisional di sungai Kalimantan Selatan yang didayung disebut...',
+      options: [
+        { letter: 'A', text: 'Jukung' },
+        { letter: 'B', text: 'Sasapu' },
+        { letter: 'C', text: 'Lalungkang' }
+      ],
+      answerIndex: 0,
+      explanation: 'Jukung adalah perahu tradisional masyarakat Banjar untuk menyusuri sungai dan pasar terapung.'
     }
   ];
 
