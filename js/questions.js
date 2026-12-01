@@ -4,7 +4,7 @@
   var PACKAGES = [
     {
       id: 'adab_all',
-      title: 'Adab & Budi Pekerti',
+      title: 'Adab Sehari-hari',
       subtitle: 'Adab Orang Tua, Guru, Makan & Masjid',
       icon: '🤲',
       countLabel: '20 Soal',
@@ -40,7 +40,7 @@
     },
     {
       id: 'gabungan_adab_banjar',
-      title: 'Gabungan (Adab + Bahasa Banjar)',
+      title: 'Gabungan (Adab Sehari-hari + B. Banjar)',
       subtitle: 'Latihan 2 Mapel Baru Sekaligus',
       icon: '✨',
       countLabel: '40 Soal',
@@ -51,7 +51,7 @@
     {
       id: 'gabungan_all',
       title: 'Semua Mapel PAS 1 (4 Mapel)',
-      subtitle: 'Adab, B. Banjar, PAI & B. Indonesia',
+      subtitle: 'Adab Sehari-hari, B. Banjar, PAI & B. Indonesia',
       icon: '📚',
       countLabel: '80 Soal',
       accent: '#0284c7',
@@ -668,285 +668,295 @@
     },
 
     // ==================== ADAB & BUDI PEKERTI (41 - 60) ====================
+    // Indikator 1: Menyebutkan kebiasaan baik sebelum makan
     {
       id: 41,
       subject: 'adab',
       topic: 'adab_all',
-      topicBadge: '🤲 Adab • Kepada Orang Tua',
-      questionText: 'Saat berbicara dengan ayah dan ibu, suara kita harus...',
+      topicBadge: '🍽️ Adab • Kebiasaan Sebelum Makan',
+      questionText: 'Kebiasaan baik yang harus kita lakukan sebelum makan adalah...',
       options: [
-        { letter: 'A', text: 'lembut dan sopan' },
-        { letter: 'B', text: 'keras sambil membentak' },
-        { letter: 'C', text: 'sambil membelakangi' }
+        { letter: 'A', text: 'mencuci tangan dengan sabun dan berdoa' },
+        { letter: 'B', text: 'langsung makan dengan tangan kotor' },
+        { letter: 'C', text: 'berlari-lari di sekitar meja makan' }
       ],
       answerIndex: 0,
-      explanation: 'Adab kepada orang tua adalah berbicara dengan nada lembut, sopan, dan penuh hormat.'
+      explanation: 'Kebiasaan baik sebelum makan adalah mencuci tangan hingga bersih, duduk rapi, dan membaca doa.'
     },
     {
       id: 42,
       subject: 'adab',
       topic: 'adab_all',
-      topicBadge: '🤲 Adab • Kepada Orang Tua',
-      questionText: 'Sebelum berangkat ke sekolah, adab yang baik kepada orang tua adalah...',
+      topicBadge: '🍽️ Adab • Kebiasaan Sebelum Makan',
+      questionText: 'Alvin baru selesai bermain bola dan merasa lapar. Sebelum mengambil nasi, sebaiknya Alvin...',
       options: [
-        { letter: 'A', text: 'langsung lari keluar rumah' },
-        { letter: 'B', text: 'berpamitan dan mencium tangan' },
-        { letter: 'C', text: 'diam saja tanpa bicara' }
+        { letter: 'A', text: 'langsung menyuap makanan' },
+        { letter: 'B', text: 'mencuci tangan terlebih dahulu dan duduk dengan tenang' },
+        { letter: 'C', text: 'makan sambil berdiri di pintu' }
       ],
       answerIndex: 1,
-      explanation: 'Anak saleh selalu berpamitan, mencium tangan, dan memohon doa restu orang tua sebelum berangkat sekolah.'
+      explanation: 'Mencuci tangan sebelum makan menjaga kuman tidak masuk ke perut dan merupakan adab yang baik.'
     },
+    // Indikator 2: Menentukan penggunaan tangan yang benar saat makan
     {
       id: 43,
       subject: 'adab',
       topic: 'adab_all',
-      topicBadge: '🤲 Adab • Kepada Orang Tua',
-      questionText: 'Jika ibu meminta tolong merapikan mainan, sikap kita sebaiknya...',
+      topicBadge: '🤚 Adab • Tangan Saat Makan',
+      questionText: 'Saat makan dan minum, tangan yang benar untuk menyuap makanan adalah...',
       options: [
-        { letter: 'A', text: 'pura-pura tidak dengar' },
-        { letter: 'B', text: 'marah dan menangis' },
-        { letter: 'C', text: 'segera membantu dengan senang hati' }
+        { letter: 'A', text: 'tangan kiri' },
+        { letter: 'B', text: 'kedua tangan sekaligus' },
+        { letter: 'C', text: 'tangan kanan' }
       ],
       answerIndex: 2,
-      explanation: 'Mematuhi dan membantu orang tua dengan ikhlas adalah adab anak yang berbakti.'
+      explanation: 'Rasulullah saw. mengajarkan kita untuk makan dan minum selalu menggunakan tangan kanan.'
     },
     {
       id: 44,
       subject: 'adab',
       topic: 'adab_all',
-      topicBadge: '🤲 Adab • Kepada Guru',
-      questionText: 'Saat bertemu bapak atau ibu guru di halaman sekolah, kita sebaiknya...',
+      topicBadge: '🤚 Adab • Tangan Saat Makan',
+      questionText: 'Jika tangan kanan kita sedang memegang sendok, maka tangan yang digunakan untuk minum adalah...',
       options: [
-        { letter: 'A', text: 'mengucapkan salam dan tersenyum' },
-        { letter: 'B', text: 'bersembunyi di balik pohon' },
-        { letter: 'C', text: 'lewat begitu saja' }
+        { letter: 'A', text: 'tangan kanan juga (letakkan sendok sebentar)' },
+        { letter: 'B', text: 'tangan kiri' },
+        { letter: 'C', text: 'kaki' }
       ],
       answerIndex: 0,
-      explanation: 'Menyapa, tersenyum, dan mengucapkan salam kepada guru adalah adab menghormati guru.'
+      explanation: 'Baik makan maupun minum, keduanya dianjurkan menggunakan tangan kanan.'
     },
+    // Indikator 3: Menyebutkan doa sebelum makan
     {
       id: 45,
       subject: 'adab',
       topic: 'adab_all',
-      topicBadge: '🤲 Adab • Belajar di Kelas',
-      questionText: 'Ketika ibu guru sedang menjelaskan pelajaran di depan kelas, kita harus...',
+      topicBadge: '🤲 Adab • Doa Sebelum Makan',
+      questionText: 'Doa sebelum makan dimulai dengan bacaan...',
       options: [
-        { letter: 'A', text: 'mengobrol dengan teman' },
-        { letter: 'B', text: 'duduk rapi dan mendengarkan' },
-        { letter: 'C', text: 'bermain pesawat kertas' }
+        { letter: 'A', text: 'Bismika Allahumma ahya wa bismika amut' },
+        { letter: 'B', text: 'Allahumma barik lana fima razaqtana wa qina adzabannar' },
+        { letter: 'C', text: 'Alhamdulillahilladzi ahyana ba\'da ma amatana' }
       ],
       answerIndex: 1,
-      explanation: 'Mendengarkan guru dengan tenang saat mengajar menunjukkan adab menuntut ilmu yang baik.'
+      explanation: 'Doa sebelum makan berbunyi: Allahumma barik lana fima razaqtana wa qina \'adzabannar.'
     },
     {
       id: 46,
       subject: 'adab',
       topic: 'adab_all',
-      topicBadge: '🤲 Adab • Belajar di Kelas',
-      questionText: 'Jika ingin bertanya atau menjawab pertanyaan di kelas, sebaiknya kita...',
+      topicBadge: '🤲 Adab • Doa Sebelum Makan',
+      questionText: 'Lanjutan doa sebelum makan "Allahumma barik lana fima razaqtana wa qina..." adalah...',
       options: [
-        { letter: 'A', text: 'berteriak paling keras' },
-        { letter: 'B', text: 'naik ke atas meja' },
-        { letter: 'C', text: 'mengangkat tangan terlebih dahulu' }
+        { letter: 'A', text: 'birohmatika ya arhamar rahimin' },
+        { letter: 'B', text: 'rabbighfirli waliwalidayya' },
+        { letter: 'C', text: 'adzabannar' }
       ],
       answerIndex: 2,
-      explanation: 'Mengangkat tangan sebelum berbicara di kelas adalah adab yang tertib dan sopan.'
+      explanation: 'Lengkapnya adalah "Allahumma barik lana fima razaqtana wa qina \'adzabannar" (Ya Allah berkahilah rezeki yang Engkau berikan kepada kami dan jauhkanlah kami dari siksa api neraka).'
     },
+    // Indikator 4: Menentukan sikap yang tepat ketika makanan masih panas
     {
       id: 47,
       subject: 'adab',
       topic: 'adab_all',
-      topicBadge: '🍽️ Adab • Makan & Minum',
-      questionText: 'Sebelum makan dan minum, adab yang harus kita lakukan adalah mencuci tangan dan...',
+      topicBadge: '🍲 Adab • Makanan Masih Panas',
+      questionText: 'Ketika sup atau makanan yang disajikan masih sangat panas, sikap yang tepat adalah...',
       options: [
-        { letter: 'A', text: 'membaca doa sebelum makan' },
-        { letter: 'B', text: 'langsung mengunyah cepat' },
-        { letter: 'C', text: 'berbicara sambil mengunyah' }
+        { letter: 'A', text: 'menunggu sebentar sampai hangat dan tidak meniupnya' },
+        { letter: 'B', text: 'meniupnya kuat-kuat agar cepat dingin' },
+        { letter: 'C', text: 'langsung memakannya meski lidah kepanasan' }
       ],
       answerIndex: 0,
-      explanation: 'Mencuci tangan dan membaca doa sebelum makan adalah adab makan yang diajarkan Islam.'
+      explanation: 'Adab makan yang baik adalah tidak meniup makanan atau minuman panas, melainkan menunggu sebentar sampai hangat.'
     },
     {
       id: 48,
       subject: 'adab',
       topic: 'adab_all',
-      topicBadge: '🍽️ Adab • Makan & Minum',
-      questionText: 'Saat makan dan minum, kita menggunakan tangan...',
+      topicBadge: '🍲 Adab • Makanan Masih Panas',
+      questionText: 'Mengapa kita tidak boleh meniup makanan atau minuman yang masih panas?',
       options: [
-        { letter: 'A', text: 'kiri' },
-        { letter: 'B', text: 'kanan' },
-        { letter: 'C', text: 'kedua tangan sekaligus' }
+        { letter: 'A', text: 'supaya makanan cepat habis' },
+        { letter: 'B', text: 'karena tidak sopan dan bisa menularkan kuman dari napas' },
+        { letter: 'C', text: 'supaya piring tidak pecah' }
       ],
       answerIndex: 1,
-      explanation: 'Rasulullah saw. mengajarkan kita untuk makan dan minum menggunakan tangan kanan.'
+      explanation: 'Meniup makanan/minuman tidak diajarkan dalam adab Islam dan kurang sehat karena udara napas mengandung kuman.'
     },
+    // Indikator 5: Menentukan tempat yang tepat untuk meludah
     {
       id: 49,
       subject: 'adab',
       topic: 'adab_all',
-      topicBadge: '🍽️ Adab • Makan & Minum',
-      questionText: 'Posisi yang paling sopan dan sehat saat kita minum air adalah...',
+      topicBadge: '🚰 Adab • Tempat Meludah',
+      questionText: 'Jika ingin meludah, tempat yang tepat dan bersih adalah di...',
       options: [
-        { letter: 'A', text: 'sambil berlari' },
-        { letter: 'B', text: 'sambil berdiri dan melompat' },
-        { letter: 'C', text: 'sambil duduk dengan tenang' }
+        { letter: 'A', text: 'lantai teras rumah' },
+        { letter: 'B', text: 'halaman bermain teman' },
+        { letter: 'C', text: 'kamar mandi atau wastafel lalu disiram bersih' }
       ],
       answerIndex: 2,
-      explanation: 'Adab minum yang baik adalah duduk tenang, menggunakan tangan kanan, dan tidak tergesa-gesa.'
+      explanation: 'Meludah harus di tempat yang semestinya, seperti kamar mandi/wastafel (lalu disiram) atau menggunakan tisu yang dibuang ke tempat sampah.'
     },
     {
       id: 50,
       subject: 'adab',
       topic: 'adab_all',
-      topicBadge: '🍽️ Adab • Makan & Minum',
-      questionText: 'Jika makanan masih panas, sebaiknya kita tidak meniupnya, melainkan...',
+      topicBadge: '🚰 Adab • Tempat Meludah',
+      questionText: 'Saat berada di luar rumah dan tidak ada kamar mandi, kita boleh meludah ke dalam tisu lalu...',
       options: [
-        { letter: 'A', text: 'menunggu hingga agak dingin' },
-        { letter: 'B', text: 'langsung menelannya' },
-        { letter: 'C', text: 'membuang makanannya' }
+        { letter: 'A', text: 'membuang tisu tersebut ke tempat sampah' },
+        { letter: 'B', text: 'melempar tisu ke jalan raya' },
+        { letter: 'C', text: 'meludah langsung di dekat tempat duduk orang' }
       ],
       answerIndex: 0,
-      explanation: 'Kita dianjurkan tidak meniup makanan atau minuman panas, cukup tunggu hingga hangat.'
+      explanation: 'Tisu bekas ludah harus dibungkus rapi dan dibuang ke tempat sampah agar lingkungan tetap bersih.'
     },
+    // Indikator 6: Menjelaskan akibat meludah sembarangan
     {
       id: 51,
       subject: 'adab',
       topic: 'adab_all',
-      topicBadge: '🚿 Adab • Kamar Mandi',
-      questionText: 'Saat masuk ke kamar mandi atau toilet, kita mendahulukan kaki...',
+      topicBadge: '⚠️ Adab • Akibat Meludah Sembarangan',
+      questionText: 'Salah satu akibat buruk jika kita meludah sembarangan di lantai atau jalan adalah...',
       options: [
-        { letter: 'A', text: 'kanan' },
-        { letter: 'B', text: 'kiri' },
-        { letter: 'C', text: 'melompat dua kaki' }
+        { letter: 'A', text: 'lingkungan menjadi wangi dan indah' },
+        { letter: 'B', text: 'lingkungan menjadi kotor, jorok, dan menyebarkan kuman penyakit' },
+        { letter: 'C', text: 'lantai menjadi makin mengkilap' }
       ],
       answerIndex: 1,
-      explanation: 'Masuk kamar mandi mendahulukan kaki kiri sambil berdoa, dan keluar mendahulukan kaki kanan.'
+      explanation: 'Meludah sembarangan membuat lingkungan kotor, bau, dan bisa menularkan kuman penyakit.'
     },
     {
       id: 52,
       subject: 'adab',
       topic: 'adab_all',
-      topicBadge: '🚿 Adab • Kamar Mandi',
-      questionText: 'Setelah selesai buang air di toilet, kita harus menyiram hingga bersih agar...',
+      topicBadge: '⚠️ Adab • Akibat Meludah Sembarangan',
+      questionText: 'Selain membuat tempat menjadi jorok, meludah sembarangan juga dapat mengakibatkan...',
       options: [
-        { letter: 'A', text: 'air cepat habis' },
-        { letter: 'B', text: 'lantai menjadi licin' },
-        { letter: 'C', text: 'toilet tetap bersih, suci, dan tidak bau' }
+        { letter: 'A', text: 'teman makin senang bermain di situ' },
+        { letter: 'B', text: 'udara terasa lebih segar' },
+        { letter: 'C', text: 'orang lain terganggu dan bisa terpeleset atau tertular sakit' }
       ],
       answerIndex: 2,
-      explanation: 'Menjaga kebersihan kamar mandi adalah adab penting dan bagian dari iman.'
+      explanation: 'Ludah yang dibuang sembarangan bisa membahayakan kesehatan dan membuat orang lain merasa tidak nyaman.'
     },
+    // Indikator 7: Mengetahui perasaan orang lain ketika terkena ludah
     {
       id: 53,
       subject: 'adab',
       topic: 'adab_all',
-      topicBadge: '🕌 Adab • Di Masjid',
-      questionText: 'Saat masuk ke dalam masjid, kita mendahulukan kaki...',
+      topicBadge: '😔 Adab • Perasaan Orang Lain',
+      questionText: 'Bagaimana perasaan orang lain jika tidak sengaja atau sengaja terkena ludah?',
       options: [
-        { letter: 'A', text: 'kanan' },
-        { letter: 'B', text: 'kiri' },
-        { letter: 'C', text: 'berlari masuk' }
+        { letter: 'A', text: 'merasa jijik, sedih, dan tidak nyaman' },
+        { letter: 'B', text: 'merasa sangat senang dan gembira' },
+        { letter: 'C', text: 'merasa bangga dan tertawa' }
       ],
       answerIndex: 0,
-      explanation: 'Masuk ke tempat mulia seperti masjid mendahulukan kaki kanan sambil membaca doa masuk masjid.'
+      explanation: 'Terkena ludah membuat orang lain merasa jijik, kesal, sedih, dan tidak nyaman.'
     },
     {
       id: 54,
       subject: 'adab',
       topic: 'adab_all',
-      topicBadge: '🕌 Adab • Di Masjid',
-      questionText: 'Ketika berada di dalam masjid dan orang-orang sedang salat, kita tidak boleh...',
+      topicBadge: '😔 Adab • Perasaan Orang Lain',
+      questionText: 'Karena terkena ludah membuat orang lain merasa jijik dan sakit hati, maka kita harus...',
       options: [
-        { letter: 'A', text: 'duduk dengan tenang' },
-        { letter: 'B', text: 'berteriak dan berlarian' },
-        { letter: 'C', text: 'berzikir pelan' }
+        { letter: 'A', text: 'meludah di dekat teman' },
+        { letter: 'B', text: 'menjaga agar ludah tidak mengenai siapa pun' },
+        { letter: 'C', text: 'tertawa jika ada yang terkena ludah' }
       ],
       answerIndex: 1,
-      explanation: 'Di dalam masjid kita harus menjaga ketenangan agar tidak mengganggu orang yang sedang beribadah.'
+      explanation: 'Menjaga perasaan orang lain dengan tidak meludah sembarangan adalah wujud akhlak mulia.'
     },
+    // Indikator 8: Menentukan cara menutup mulut dan hidung saat bersin
     {
       id: 55,
       subject: 'adab',
       topic: 'adab_all',
-      topicBadge: '🛏️ Adab • Tidur & Bangun',
-      questionText: 'Sebelum tidur malam, adab anak muslim adalah berwudu, membersihkan tempat tidur, dan...',
+      topicBadge: '🤧 Adab • Menutup Saat Bersin',
+      questionText: 'Cara yang tepat untuk menutup mulut dan hidung saat bersin adalah menggunakan...',
       options: [
-        { letter: 'A', text: 'main game sampai pagi' },
-        { letter: 'B', text: 'makan permen di kasur' },
-        { letter: 'C', text: 'membaca doa sebelum tidur' }
+        { letter: 'A', text: 'buku pelajaran' },
+        { letter: 'B', text: 'ujung baju teman' },
+        { letter: 'C', text: 'tisu atau sapu tangan sambil memalingkan wajah dari orang lain' }
       ],
       answerIndex: 2,
-      explanation: 'Membaca doa sebelum tidur ("Bismika Allahumma ahya wa bismika amut") adalah adab tidur yang baik.'
+      explanation: 'Saat bersin, tutuplah mulut dan hidung dengan tisu atau sapu tangan serta palingkan wajah dari orang sekitar.'
     },
     {
       id: 56,
       subject: 'adab',
       topic: 'adab_all',
-      topicBadge: '🛏️ Adab • Tidur & Bangun',
-      questionText: 'Setelah bangun tidur di pagi hari, sebaiknya kita merapikan selimut dan...',
+      topicBadge: '🤧 Adab • Menutup Saat Bersin',
+      questionText: 'Saat bersin di dekat teman, selain menutup mulut dan hidung dengan tisu kita juga harus...',
       options: [
-        { letter: 'A', text: 'mengucap syukur dan berdoa' },
-        { letter: 'B', text: 'marah-marah' },
-        { letter: 'C', text: 'tidur lagi sampai siang' }
+        { letter: 'A', text: 'memalingkan wajah ke arah lain dan merendahkan suara' },
+        { letter: 'B', text: 'mengarahkan bersin ke wajah teman' },
+        { letter: 'C', text: 'berteriak sekeras mungkin' }
       ],
       answerIndex: 0,
-      explanation: 'Bangun tidur kita bersyukur kepada Allah yang telah membangunkan kita dan merapikan tempat tidur.'
+      explanation: 'Memalingkan wajah dan menutup mulut dengan tisu mencegah percikan kuman mengenai teman.'
     },
+    // Indikator 9: Menyebutkan tindakan setelah bersin
     {
       id: 57,
       subject: 'adab',
       topic: 'adab_all',
-      topicBadge: '🤝 Adab • Berteman',
-      questionText: 'Jika teman lupa membawa penghapus saat di sekolah, adab yang baik adalah...',
+      topicBadge: '🤲 Adab • Tindakan Setelah Bersin',
+      questionText: 'Setelah selesai bersin, bacaan syukur yang kita ucapkan adalah...',
       options: [
-        { letter: 'A', text: 'menertawakannya' },
-        { letter: 'B', text: 'meminjaminya dengan senang hati' },
-        { letter: 'C', text: 'menyembunyikan penghapus kita' }
+        { letter: 'A', text: 'Subhanallah' },
+        { letter: 'B', text: 'Alhamdulillah' },
+        { letter: 'C', text: 'Allahu Akbar' }
       ],
       answerIndex: 1,
-      explanation: 'Saling membantu dan berbagi dengan teman adalah adab berteman yang mulia.'
+      explanation: 'Adab setelah bersin adalah mengucapkan "Alhamdulillah", dan orang yang mendengar menjawab "Yarhamukallah".'
     },
     {
       id: 58,
       subject: 'adab',
       topic: 'adab_all',
-      topicBadge: '🤝 Adab • Berteman',
-      questionText: 'Adab yang benar ketika ada teman yang sedang sakit adalah...',
+      topicBadge: '🧼 Adab • Tindakan Setelah Bersin',
+      questionText: 'Setelah bersin menggunakan tisu dan mengucap Alhamdulillah, tindakan kebersihan berikutnya adalah...',
       options: [
-        { letter: 'A', text: 'mengejeknya' },
-        { letter: 'B', text: 'mengajak main hujan-hujanan' },
-        { letter: 'C', text: 'menjenguk dan mendoakan agar cepat sembuh' }
+        { letter: 'A', text: 'menyimpan tisu kotor di atas meja makan' },
+        { letter: 'B', text: 'membuang tisu di lantai kelas' },
+        { letter: 'C', text: 'membuang tisu ke tempat sampah lalu mencuci tangan' }
       ],
       answerIndex: 2,
-      explanation: 'Menjenguk dan mendoakan teman yang sakit menunjukkan kasih sayang sesama muslim.'
+      explanation: 'Tisu bekas bersin dibuang ke tempat sampah dan tangan dicuci agar kuman tidak menempel.'
     },
+    // Indikator 10: Menentukan bagian tubuh untuk menutup bersin jika tidak membawa tisu
     {
       id: 59,
       subject: 'adab',
       topic: 'adab_all',
-      topicBadge: '🗣️ Adab • Berbicara',
-      questionText: 'Saat bersin, adab yang diajarkan adalah menutup mulut dan mengucapkan...',
+      topicBadge: '💪 Adab • Menutup Bersin Tanpa Tisu',
+      questionText: 'Jika kita tiba-tiba bersin dan tidak membawa tisu atau sapu tangan, bagian tubuh yang tepat untuk menutup mulut dan hidung adalah...',
       options: [
-        { letter: 'A', text: 'Alhamdulillah' },
-        { letter: 'B', text: 'Allahu Akbar' },
-        { letter: 'C', text: 'Astaghfirullah' }
+        { letter: 'A', text: 'lipatan siku (lengan bagian dalam)' },
+        { letter: 'B', text: 'telapak kaki' },
+        { letter: 'C', text: 'lutut' }
       ],
       answerIndex: 0,
-      explanation: 'Saat bersin kita menutup mulut dengan tangan atau tisu lalu mengucap Alhamdulillah.'
+      explanation: 'Jika tidak membawa tisu, tutup bersin dengan lipatan siku bagian dalam agar kuman tidak menempel di telapak tangan.'
     },
     {
       id: 60,
       subject: 'adab',
       topic: 'adab_all',
-      topicBadge: '🏡 Adab • Bertamu',
-      questionText: 'Ketika bertamu ke rumah teman atau tetangga, sebelum masuk kita harus mengetuk pintu dan...',
+      topicBadge: '💪 Adab • Menutup Bersin Tanpa Tisu',
+      questionText: 'Mengapa menutup bersin saat tidak ada tisu lebih baik memakai lipatan siku daripada telapak tangan?',
       options: [
-        { letter: 'A', text: 'langsung membuka pintu sendiri' },
-        { letter: 'B', text: 'mengucapkan salam' },
-        { letter: 'C', text: 'mengintip dari jendela' }
+        { letter: 'A', text: 'karena siku lebih harum daripada tangan' },
+        { letter: 'B', text: 'agar kuman tidak menempel di tangan saat kita memegang benda atau bersalaman' },
+        { letter: 'C', text: 'karena tangan tidak boleh ditekuk' }
       ],
       answerIndex: 1,
-      explanation: 'Mengetuk pintu dengan sopan dan mengucapkan salam adalah adab bertamu yang baik.'
+      explanation: 'Menutup bersin dengan lipatan siku mencegah kuman berpindah dari tangan ke mainan, buku, atau teman.'
     },
 
     // ==================== BAHASA BANJAR (61 - 80) ====================
