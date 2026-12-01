@@ -16,7 +16,7 @@
     role: 'home',
     childName: 'Alvin',
     room: 'PAS1',
-    packageId: 'pas_all',
+    packageId: 'adab_all',
     questions: [],
     currentIndex: 0,
     answers: {},
@@ -82,8 +82,17 @@
     if (!pkgId || pkgId === 'gabungan_all') {
       return DATA.QUESTIONS.slice();
     }
+    if (pkgId === 'adab_all') {
+      return DATA.QUESTIONS.filter(function (q) { return q.subject === 'adab'; });
+    }
+    if (pkgId === 'banjar_all') {
+      return DATA.QUESTIONS.filter(function (q) { return q.subject === 'banjar'; });
+    }
+    if (pkgId === 'gabungan_adab_banjar') {
+      return DATA.QUESTIONS.filter(function (q) { return q.subject === 'adab' || q.subject === 'banjar'; });
+    }
     if (pkgId === 'pas_all') {
-      return DATA.QUESTIONS.filter(function (q) { return q.subject !== 'bi'; });
+      return DATA.QUESTIONS.filter(function (q) { return !q.subject || q.subject === 'pai'; });
     }
     if (pkgId === 'bi_all') {
       return DATA.QUESTIONS.filter(function (q) { return q.subject === 'bi'; });

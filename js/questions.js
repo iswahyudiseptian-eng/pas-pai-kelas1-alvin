@@ -3,6 +3,24 @@
 
   var PACKAGES = [
     {
+      id: 'adab_all',
+      title: 'Adab & Budi Pekerti',
+      subtitle: 'Adab Orang Tua, Guru, Makan & Masjid',
+      icon: '🤲',
+      countLabel: '20 Soal',
+      accent: '#0d9488',
+      bg: '#ccfbf1'
+    },
+    {
+      id: 'banjar_all',
+      title: 'Bahasa Banjar',
+      subtitle: 'Kosakata Keluarga, Warna, Angka & Sopan',
+      icon: '🛶',
+      countLabel: '20 Soal',
+      accent: '#ea580c',
+      bg: '#ffedd5'
+    },
+    {
       id: 'pas_all',
       title: 'Pendidikan Agama Islam (PAI)',
       subtitle: 'Pilihan Ganda, Isian & Uraian (PAS 1)',
@@ -21,11 +39,21 @@
       bg: '#fee2e2'
     },
     {
-      id: 'gabungan_all',
-      title: 'Gabungan (PAI + Bahasa Indonesia)',
-      subtitle: 'Semua Soal PAS Semester 1 Sekaligus',
-      icon: '📚',
+      id: 'gabungan_adab_banjar',
+      title: 'Gabungan (Adab + Bahasa Banjar)',
+      subtitle: 'Latihan 2 Mapel Baru Sekaligus',
+      icon: '✨',
       countLabel: '40 Soal',
+      accent: '#7c3aed',
+      bg: '#f3e8ff',
+      isAll: true
+    },
+    {
+      id: 'gabungan_all',
+      title: 'Semua Mapel PAS 1 (4 Mapel)',
+      subtitle: 'Adab, B. Banjar, PAI & B. Indonesia',
+      icon: '📚',
+      countLabel: '80 Soal',
       accent: '#0284c7',
       bg: '#e0f2fe',
       isAll: true
@@ -637,6 +665,570 @@
       ],
       answerIndex: 1,
       explanation: 'Saat berkenalan, kita menyapa dan menyebutkan nama diri dengan sopan.'
+    },
+
+    // ==================== ADAB & BUDI PEKERTI (41 - 60) ====================
+    {
+      id: 41,
+      subject: 'adab',
+      topic: 'adab_all',
+      topicBadge: '🤲 Adab • Kepada Orang Tua',
+      questionText: 'Saat berbicara dengan ayah dan ibu, suara kita harus...',
+      options: [
+        { letter: 'A', text: 'lembut dan sopan' },
+        { letter: 'B', text: 'keras sambil membentak' },
+        { letter: 'C', text: 'sambil membelakangi' }
+      ],
+      answerIndex: 0,
+      explanation: 'Adab kepada orang tua adalah berbicara dengan nada lembut, sopan, dan penuh hormat.'
+    },
+    {
+      id: 42,
+      subject: 'adab',
+      topic: 'adab_all',
+      topicBadge: '🤲 Adab • Kepada Orang Tua',
+      questionText: 'Sebelum berangkat ke sekolah, adab yang baik kepada orang tua adalah...',
+      options: [
+        { letter: 'A', text: 'langsung lari keluar rumah' },
+        { letter: 'B', text: 'berpamitan dan mencium tangan' },
+        { letter: 'C', text: 'diam saja tanpa bicara' }
+      ],
+      answerIndex: 1,
+      explanation: 'Anak saleh selalu berpamitan, mencium tangan, dan memohon doa restu orang tua sebelum berangkat sekolah.'
+    },
+    {
+      id: 43,
+      subject: 'adab',
+      topic: 'adab_all',
+      topicBadge: '🤲 Adab • Kepada Orang Tua',
+      questionText: 'Jika ibu meminta tolong merapikan mainan, sikap kita sebaiknya...',
+      options: [
+        { letter: 'A', text: 'pura-pura tidak dengar' },
+        { letter: 'B', text: 'marah dan menangis' },
+        { letter: 'C', text: 'segera membantu dengan senang hati' }
+      ],
+      answerIndex: 2,
+      explanation: 'Mematuhi dan membantu orang tua dengan ikhlas adalah adab anak yang berbakti.'
+    },
+    {
+      id: 44,
+      subject: 'adab',
+      topic: 'adab_all',
+      topicBadge: '🤲 Adab • Kepada Guru',
+      questionText: 'Saat bertemu bapak atau ibu guru di halaman sekolah, kita sebaiknya...',
+      options: [
+        { letter: 'A', text: 'mengucapkan salam dan tersenyum' },
+        { letter: 'B', text: 'bersembunyi di balik pohon' },
+        { letter: 'C', text: 'lewat begitu saja' }
+      ],
+      answerIndex: 0,
+      explanation: 'Menyapa, tersenyum, dan mengucapkan salam kepada guru adalah adab menghormati guru.'
+    },
+    {
+      id: 45,
+      subject: 'adab',
+      topic: 'adab_all',
+      topicBadge: '🤲 Adab • Belajar di Kelas',
+      questionText: 'Ketika ibu guru sedang menjelaskan pelajaran di depan kelas, kita harus...',
+      options: [
+        { letter: 'A', text: 'mengobrol dengan teman' },
+        { letter: 'B', text: 'duduk rapi dan mendengarkan' },
+        { letter: 'C', text: 'bermain pesawat kertas' }
+      ],
+      answerIndex: 1,
+      explanation: 'Mendengarkan guru dengan tenang saat mengajar menunjukkan adab menuntut ilmu yang baik.'
+    },
+    {
+      id: 46,
+      subject: 'adab',
+      topic: 'adab_all',
+      topicBadge: '🤲 Adab • Belajar di Kelas',
+      questionText: 'Jika ingin bertanya atau menjawab pertanyaan di kelas, sebaiknya kita...',
+      options: [
+        { letter: 'A', text: 'berteriak paling keras' },
+        { letter: 'B', text: 'naik ke atas meja' },
+        { letter: 'C', text: 'mengangkat tangan terlebih dahulu' }
+      ],
+      answerIndex: 2,
+      explanation: 'Mengangkat tangan sebelum berbicara di kelas adalah adab yang tertib dan sopan.'
+    },
+    {
+      id: 47,
+      subject: 'adab',
+      topic: 'adab_all',
+      topicBadge: '🍽️ Adab • Makan & Minum',
+      questionText: 'Sebelum makan dan minum, adab yang harus kita lakukan adalah mencuci tangan dan...',
+      options: [
+        { letter: 'A', text: 'membaca doa sebelum makan' },
+        { letter: 'B', text: 'langsung mengunyah cepat' },
+        { letter: 'C', text: 'berbicara sambil mengunyah' }
+      ],
+      answerIndex: 0,
+      explanation: 'Mencuci tangan dan membaca doa sebelum makan adalah adab makan yang diajarkan Islam.'
+    },
+    {
+      id: 48,
+      subject: 'adab',
+      topic: 'adab_all',
+      topicBadge: '🍽️ Adab • Makan & Minum',
+      questionText: 'Saat makan dan minum, kita menggunakan tangan...',
+      options: [
+        { letter: 'A', text: 'kiri' },
+        { letter: 'B', text: 'kanan' },
+        { letter: 'C', text: 'kedua tangan sekaligus' }
+      ],
+      answerIndex: 1,
+      explanation: 'Rasulullah saw. mengajarkan kita untuk makan dan minum menggunakan tangan kanan.'
+    },
+    {
+      id: 49,
+      subject: 'adab',
+      topic: 'adab_all',
+      topicBadge: '🍽️ Adab • Makan & Minum',
+      questionText: 'Posisi yang paling sopan dan sehat saat kita minum air adalah...',
+      options: [
+        { letter: 'A', text: 'sambil berlari' },
+        { letter: 'B', text: 'sambil berdiri dan melompat' },
+        { letter: 'C', text: 'sambil duduk dengan tenang' }
+      ],
+      answerIndex: 2,
+      explanation: 'Adab minum yang baik adalah duduk tenang, menggunakan tangan kanan, dan tidak tergesa-gesa.'
+    },
+    {
+      id: 50,
+      subject: 'adab',
+      topic: 'adab_all',
+      topicBadge: '🍽️ Adab • Makan & Minum',
+      questionText: 'Jika makanan masih panas, sebaiknya kita tidak meniupnya, melainkan...',
+      options: [
+        { letter: 'A', text: 'menunggu hingga agak dingin' },
+        { letter: 'B', text: 'langsung menelannya' },
+        { letter: 'C', text: 'membuang makanannya' }
+      ],
+      answerIndex: 0,
+      explanation: 'Kita dianjurkan tidak meniup makanan atau minuman panas, cukup tunggu hingga hangat.'
+    },
+    {
+      id: 51,
+      subject: 'adab',
+      topic: 'adab_all',
+      topicBadge: '🚿 Adab • Kamar Mandi',
+      questionText: 'Saat masuk ke kamar mandi atau toilet, kita mendahulukan kaki...',
+      options: [
+        { letter: 'A', text: 'kanan' },
+        { letter: 'B', text: 'kiri' },
+        { letter: 'C', text: 'melompat dua kaki' }
+      ],
+      answerIndex: 1,
+      explanation: 'Masuk kamar mandi mendahulukan kaki kiri sambil berdoa, dan keluar mendahulukan kaki kanan.'
+    },
+    {
+      id: 52,
+      subject: 'adab',
+      topic: 'adab_all',
+      topicBadge: '🚿 Adab • Kamar Mandi',
+      questionText: 'Setelah selesai buang air di toilet, kita harus menyiram hingga bersih agar...',
+      options: [
+        { letter: 'A', text: 'air cepat habis' },
+        { letter: 'B', text: 'lantai menjadi licin' },
+        { letter: 'C', text: 'toilet tetap bersih, suci, dan tidak bau' }
+      ],
+      answerIndex: 2,
+      explanation: 'Menjaga kebersihan kamar mandi adalah adab penting dan bagian dari iman.'
+    },
+    {
+      id: 53,
+      subject: 'adab',
+      topic: 'adab_all',
+      topicBadge: '🕌 Adab • Di Masjid',
+      questionText: 'Saat masuk ke dalam masjid, kita mendahulukan kaki...',
+      options: [
+        { letter: 'A', text: 'kanan' },
+        { letter: 'B', text: 'kiri' },
+        { letter: 'C', text: 'berlari masuk' }
+      ],
+      answerIndex: 0,
+      explanation: 'Masuk ke tempat mulia seperti masjid mendahulukan kaki kanan sambil membaca doa masuk masjid.'
+    },
+    {
+      id: 54,
+      subject: 'adab',
+      topic: 'adab_all',
+      topicBadge: '🕌 Adab • Di Masjid',
+      questionText: 'Ketika berada di dalam masjid dan orang-orang sedang salat, kita tidak boleh...',
+      options: [
+        { letter: 'A', text: 'duduk dengan tenang' },
+        { letter: 'B', text: 'berteriak dan berlarian' },
+        { letter: 'C', text: 'berzikir pelan' }
+      ],
+      answerIndex: 1,
+      explanation: 'Di dalam masjid kita harus menjaga ketenangan agar tidak mengganggu orang yang sedang beribadah.'
+    },
+    {
+      id: 55,
+      subject: 'adab',
+      topic: 'adab_all',
+      topicBadge: '🛏️ Adab • Tidur & Bangun',
+      questionText: 'Sebelum tidur malam, adab anak muslim adalah berwudu, membersihkan tempat tidur, dan...',
+      options: [
+        { letter: 'A', text: 'main game sampai pagi' },
+        { letter: 'B', text: 'makan permen di kasur' },
+        { letter: 'C', text: 'membaca doa sebelum tidur' }
+      ],
+      answerIndex: 2,
+      explanation: 'Membaca doa sebelum tidur ("Bismika Allahumma ahya wa bismika amut") adalah adab tidur yang baik.'
+    },
+    {
+      id: 56,
+      subject: 'adab',
+      topic: 'adab_all',
+      topicBadge: '🛏️ Adab • Tidur & Bangun',
+      questionText: 'Setelah bangun tidur di pagi hari, sebaiknya kita merapikan selimut dan...',
+      options: [
+        { letter: 'A', text: 'mengucap syukur dan berdoa' },
+        { letter: 'B', text: 'marah-marah' },
+        { letter: 'C', text: 'tidur lagi sampai siang' }
+      ],
+      answerIndex: 0,
+      explanation: 'Bangun tidur kita bersyukur kepada Allah yang telah membangunkan kita dan merapikan tempat tidur.'
+    },
+    {
+      id: 57,
+      subject: 'adab',
+      topic: 'adab_all',
+      topicBadge: '🤝 Adab • Berteman',
+      questionText: 'Jika teman lupa membawa penghapus saat di sekolah, adab yang baik adalah...',
+      options: [
+        { letter: 'A', text: 'menertawakannya' },
+        { letter: 'B', text: 'meminjaminya dengan senang hati' },
+        { letter: 'C', text: 'menyembunyikan penghapus kita' }
+      ],
+      answerIndex: 1,
+      explanation: 'Saling membantu dan berbagi dengan teman adalah adab berteman yang mulia.'
+    },
+    {
+      id: 58,
+      subject: 'adab',
+      topic: 'adab_all',
+      topicBadge: '🤝 Adab • Berteman',
+      questionText: 'Adab yang benar ketika ada teman yang sedang sakit adalah...',
+      options: [
+        { letter: 'A', text: 'mengejeknya' },
+        { letter: 'B', text: 'mengajak main hujan-hujanan' },
+        { letter: 'C', text: 'menjenguk dan mendoakan agar cepat sembuh' }
+      ],
+      answerIndex: 2,
+      explanation: 'Menjenguk dan mendoakan teman yang sakit menunjukkan kasih sayang sesama muslim.'
+    },
+    {
+      id: 59,
+      subject: 'adab',
+      topic: 'adab_all',
+      topicBadge: '🗣️ Adab • Berbicara',
+      questionText: 'Saat bersin, adab yang diajarkan adalah menutup mulut dan mengucapkan...',
+      options: [
+        { letter: 'A', text: 'Alhamdulillah' },
+        { letter: 'B', text: 'Allahu Akbar' },
+        { letter: 'C', text: 'Astaghfirullah' }
+      ],
+      answerIndex: 0,
+      explanation: 'Saat bersin kita menutup mulut dengan tangan atau tisu lalu mengucap Alhamdulillah.'
+    },
+    {
+      id: 60,
+      subject: 'adab',
+      topic: 'adab_all',
+      topicBadge: '🏡 Adab • Bertamu',
+      questionText: 'Ketika bertamu ke rumah teman atau tetangga, sebelum masuk kita harus mengetuk pintu dan...',
+      options: [
+        { letter: 'A', text: 'langsung membuka pintu sendiri' },
+        { letter: 'B', text: 'mengucapkan salam' },
+        { letter: 'C', text: 'mengintip dari jendela' }
+      ],
+      answerIndex: 1,
+      explanation: 'Mengetuk pintu dengan sopan dan mengucapkan salam adalah adab bertamu yang baik.'
+    },
+
+    // ==================== BAHASA BANJAR (61 - 80) ====================
+    {
+      id: 61,
+      subject: 'banjar',
+      topic: 'banjar_all',
+      topicBadge: '🛶 Bahasa Banjar • Keluarga',
+      questionText: 'Dalam bahasa Banjar, panggilan untuk "Ayah" adalah...',
+      options: [
+        { letter: 'A', text: 'Abah' },
+        { letter: 'B', text: 'Uma' },
+        { letter: 'C', text: 'Ading' }
+      ],
+      answerIndex: 0,
+      explanation: 'Dalam bahasa Banjar, Abah artinya Ayah.'
+    },
+    {
+      id: 62,
+      subject: 'banjar',
+      topic: 'banjar_all',
+      topicBadge: '🛶 Bahasa Banjar • Keluarga',
+      questionText: 'Panggilan untuk "Ibu" dalam bahasa Banjar adalah...',
+      options: [
+        { letter: 'A', text: 'Nini' },
+        { letter: 'B', text: 'Uma' },
+        { letter: 'C', text: 'Kai' }
+      ],
+      answerIndex: 1,
+      explanation: 'Uma dalam bahasa Banjar artinya Ibu.'
+    },
+    {
+      id: 63,
+      subject: 'banjar',
+      topic: 'banjar_all',
+      topicBadge: '🛶 Bahasa Banjar • Keluarga',
+      questionText: 'Dalam bahasa Banjar, "Kai" artinya adalah...',
+      options: [
+        { letter: 'A', text: 'Nenek' },
+        { letter: 'B', text: 'Paman' },
+        { letter: 'C', text: 'Kakek' }
+      ],
+      answerIndex: 2,
+      explanation: 'Kai artinya Kakek, sedangkan Nini artinya Nenek.'
+    },
+    {
+      id: 64,
+      subject: 'banjar',
+      topic: 'banjar_all',
+      topicBadge: '🛶 Bahasa Banjar • Keluarga',
+      questionText: 'Sebutan untuk "Adik" dalam bahasa Banjar adalah...',
+      options: [
+        { letter: 'A', text: 'Ading' },
+        { letter: 'B', text: 'Kaka' },
+        { letter: 'C', text: 'Julak' }
+      ],
+      answerIndex: 0,
+      explanation: 'Ading artinya Adik, sedangkan Kaka artinya Kakak.'
+    },
+    {
+      id: 65,
+      subject: 'banjar',
+      topic: 'banjar_all',
+      topicBadge: '🛶 Bahasa Banjar • Kata Ganti Sopan',
+      questionText: 'Kata "Ulun" dalam bahasa Banjar yang sopan artinya adalah...',
+      options: [
+        { letter: 'A', text: 'Kamu' },
+        { letter: 'B', text: 'Saya / Aku' },
+        { letter: 'C', text: 'Mereka' }
+      ],
+      answerIndex: 1,
+      explanation: 'Ulun artinya Saya (bahasa sopan saat berbicara dengan orang tua atau guru).'
+    },
+    {
+      id: 66,
+      subject: 'banjar',
+      topic: 'banjar_all',
+      topicBadge: '🛶 Bahasa Banjar • Kata Ganti Sopan',
+      questionText: 'Saat berbicara sopan kepada guru atau orang tua, kata "Kamu / Anda" dalam bahasa Banjar adalah...',
+      options: [
+        { letter: 'A', text: 'Ikam' },
+        { letter: 'B', text: 'Inya' },
+        { letter: 'C', text: 'Pian' }
+      ],
+      answerIndex: 2,
+      explanation: 'Pian adalah kata ganti "Anda / Kamu" yang sopan dalam bahasa Banjar.'
+    },
+    {
+      id: 67,
+      subject: 'banjar',
+      topic: 'banjar_all',
+      topicBadge: '🛶 Bahasa Banjar • Anggota Tubuh',
+      questionText: 'Dalam bahasa Banjar, anggota tubuh yang disebut "Batis" artinya adalah...',
+      options: [
+        { letter: 'A', text: 'Kaki' },
+        { letter: 'B', text: 'Tangan' },
+        { letter: 'C', text: 'Telinga' }
+      ],
+      answerIndex: 0,
+      explanation: 'Batis dalam bahasa Banjar artinya Kaki.'
+    },
+    {
+      id: 68,
+      subject: 'banjar',
+      topic: 'banjar_all',
+      topicBadge: '🛶 Bahasa Banjar • Anggota Tubuh',
+      questionText: 'Kata "Muha" dalam bahasa Banjar artinya adalah...',
+      options: [
+        { letter: 'A', text: 'Rambut' },
+        { letter: 'B', text: 'Wajah / Muka' },
+        { letter: 'C', text: 'Perut' }
+      ],
+      answerIndex: 1,
+      explanation: 'Muha artinya Wajah atau Muka.'
+    },
+    {
+      id: 69,
+      subject: 'banjar',
+      topic: 'banjar_all',
+      topicBadge: '🛶 Bahasa Banjar • Warna',
+      questionText: 'Warna "Merah" dalam bahasa Banjar disebut...',
+      options: [
+        { letter: 'A', text: 'Hirang' },
+        { letter: 'B', text: 'Kuning' },
+        { letter: 'C', text: 'Habang' }
+      ],
+      answerIndex: 2,
+      explanation: 'Habang dalam bahasa Banjar artinya warna Merah.'
+    },
+    {
+      id: 70,
+      subject: 'banjar',
+      topic: 'banjar_all',
+      topicBadge: '🛶 Bahasa Banjar • Warna',
+      questionText: 'Warna "Hirang" dalam bahasa Banjar artinya adalah warna...',
+      options: [
+        { letter: 'A', text: 'Hitam' },
+        { letter: 'B', text: 'Putih' },
+        { letter: 'C', text: 'Hijau' }
+      ],
+      answerIndex: 0,
+      explanation: 'Hirang artinya warna Hitam.'
+    },
+    {
+      id: 71,
+      subject: 'banjar',
+      topic: 'banjar_all',
+      topicBadge: '🛶 Bahasa Banjar • Angka',
+      questionText: 'Dalam berhitung bahasa Banjar: Asa, Dua, Talu, Ampat. Kata "Talu" artinya angka...',
+      options: [
+        { letter: 'A', text: 'Dua (2)' },
+        { letter: 'B', text: 'Tiga (3)' },
+        { letter: 'C', text: 'Empat (4)' }
+      ],
+      answerIndex: 1,
+      explanation: 'Urutan angka Banjar: Asa (1), Dua (2), Talu (3), Ampat (4), Lima (5).'
+    },
+    {
+      id: 72,
+      subject: 'banjar',
+      topic: 'banjar_all',
+      topicBadge: '🛶 Bahasa Banjar • Angka',
+      questionText: 'Angka "Satu" dalam bahasa Banjar adalah...',
+      options: [
+        { letter: 'A', text: 'Ampat' },
+        { letter: 'B', text: 'Anam' },
+        { letter: 'C', text: 'Asa' }
+      ],
+      answerIndex: 2,
+      explanation: 'Asa artinya Satu dalam bahasa Banjar.'
+    },
+    {
+      id: 73,
+      subject: 'banjar',
+      topic: 'banjar_all',
+      topicBadge: '🛶 Bahasa Banjar • Benda & Alam',
+      questionText: 'Kita minum setiap hari supaya tidak haus. Dalam bahasa Banjar, "Air" disebut...',
+      options: [
+        { letter: 'A', text: 'Banyu' },
+        { letter: 'B', text: 'Wadai' },
+        { letter: 'C', text: 'Iwak' }
+      ],
+      answerIndex: 0,
+      explanation: 'Banyu artinya Air.'
+    },
+    {
+      id: 74,
+      subject: 'banjar',
+      topic: 'banjar_all',
+      topicBadge: '🛶 Bahasa Banjar • Makanan',
+      questionText: 'Dalam bahasa Banjar, kata "Iwak" artinya adalah...',
+      options: [
+        { letter: 'A', text: 'Kue' },
+        { letter: 'B', text: 'Ikan' },
+        { letter: 'C', text: 'Nasi' }
+      ],
+      answerIndex: 1,
+      explanation: 'Iwak artinya Ikan (atau lauk).'
+    },
+    {
+      id: 75,
+      subject: 'banjar',
+      topic: 'banjar_all',
+      topicBadge: '🛶 Bahasa Banjar • Makanan',
+      questionText: 'Ibu membeli "Wadai" di pasar tradisional. "Wadai" artinya adalah...',
+      options: [
+        { letter: 'A', text: 'Sayur' },
+        { letter: 'B', text: 'Buah' },
+        { letter: 'C', text: 'Kue' }
+      ],
+      answerIndex: 2,
+      explanation: 'Wadai dalam bahasa Banjar artinya Kue atau jajanan pasar.'
+    },
+    {
+      id: 76,
+      subject: 'banjar',
+      topic: 'banjar_all',
+      topicBadge: '🛶 Bahasa Banjar • Kegiatan Sehari-hari',
+      questionText: 'Malam hari saat mengantuk, kita masuk kamar untuk "Guring". "Guring" artinya...',
+      options: [
+        { letter: 'A', text: 'Tidur' },
+        { letter: 'B', text: 'Mandi' },
+        { letter: 'C', text: 'Belajar' }
+      ],
+      answerIndex: 0,
+      explanation: 'Guring artinya Tidur.'
+    },
+    {
+      id: 77,
+      subject: 'banjar',
+      topic: 'banjar_all',
+      topicBadge: '🛶 Bahasa Banjar • Kegiatan Sehari-hari',
+      questionText: 'Kata "Bulik" dalam bahasa Banjar artinya adalah...',
+      options: [
+        { letter: 'A', text: 'Berangkat' },
+        { letter: 'B', text: 'Pulang' },
+        { letter: 'C', text: 'Duduk' }
+      ],
+      answerIndex: 1,
+      explanation: 'Bulik artinya Pulang, sedangkan Tulak artinya Berangkat atau Pergi.'
+    },
+    {
+      id: 78,
+      subject: 'banjar',
+      topic: 'banjar_all',
+      topicBadge: '🛶 Bahasa Banjar • Kegiatan Sehari-hari',
+      questionText: 'Pagi hari Alvin "Tulak" ke sekolah bersama Abah. "Tulak" artinya...',
+      options: [
+        { letter: 'A', text: 'Pulang' },
+        { letter: 'B', text: 'Tidur' },
+        { letter: 'C', text: 'Berangkat / Pergi' }
+      ],
+      answerIndex: 2,
+      explanation: 'Tulak artinya Berangkat atau Pergi.'
+    },
+    {
+      id: 79,
+      subject: 'banjar',
+      topic: 'banjar_all',
+      topicBadge: '🛶 Bahasa Banjar • Ungkapan Sopan',
+      questionText: 'Saat melewati orang yang lebih tua yang sedang duduk, dalam bahasa Banjar kita mengucapkan...',
+      options: [
+        { letter: 'A', text: 'Umpat lalu' },
+        { letter: 'B', text: 'Handak guring' },
+        { letter: 'C', text: 'Sudah makan' }
+      ],
+      answerIndex: 0,
+      explanation: '"Umpat lalu" artinya permisi / numpang lewat dengan sopan.'
+    },
+    {
+      id: 80,
+      subject: 'banjar',
+      topic: 'banjar_all',
+      topicBadge: '🛶 Bahasa Banjar • Ungkapan Sehari-hari',
+      questionText: 'Kalimat "Ulun handak belajar" artinya adalah...',
+      options: [
+        { letter: 'A', text: 'Saya sudah tidur' },
+        { letter: 'B', text: 'Saya ingin belajar' },
+        { letter: 'C', text: 'Kamu mau pulang' }
+      ],
+      answerIndex: 1,
+      explanation: '"Ulun" artinya saya, dan "handak" artinya ingin/mau. Jadi "Ulun handak belajar" artinya Saya ingin belajar.'
     }
   ];
 
